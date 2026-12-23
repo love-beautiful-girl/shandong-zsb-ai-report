@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>山东专升本“保公办”与人工智能就业全景分析报告</title>
+    <title>山东专升本“保公办”全科立体督导手册与AI就业全景报告</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
     <style>
@@ -14,75 +14,85 @@
             max-width: 640px;
             margin-left: auto;
             margin-right: auto;
-            height: 290px;
-            max-height: 380px;
+            height: 280px;
+            max-height: 360px;
         }
         @media (min-width: 768px) {
             .chart-container {
-                height: 330px;
+                height: 310px;
             }
         }
         html {
             scroll-behavior: smooth;
         }
+        .card-3d {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-3d:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+        }
     </style>
 </head>
 <body class="bg-stone-50 text-slate-800 font-sans antialiased leading-relaxed">
 <!-- Chosen Palette: Warm Stone & Academic Teal (Stone-50 background, White cards, Slate-800 text, Teal-700 primary accent, Indigo-700 secondary accent, Amber-600 highlight) -->
-<!-- Application Structure Plan: Designed as a 4-module interactive decision dashboard ("1. 山东专升本分数线与保公办测算" -> "2. 四阶段备考路线规划" -> "3. 中国AI行业真实就业透视" -> "4. 本科AI就业方向决策矩阵"). This task-oriented architecture guides the user chronologically from winning the transfer exam to navigating the real job market, pairing Chart.js visualizations with interactive tools (Score Simulator, Phase Roadmap Switcher, and Career Track Filter) to maximize comprehension and actionable insight. -->
-<!-- Visualization & Content Choices: 1. Shandong CS/AI Score Trends -> Compare -> Grouped Bar Chart (Chart.js Canvas) showing 2022-2026 Provincial Control Line vs Public Univ Floor vs Safe Public Line. 2. Subject Effort & Pull-Apart Weight -> Inform/Organize -> Doughnut Chart (Chart.js Canvas) + Interactive 400-pt Score Simulator. 3. AI Job Role Education Thresholds -> Compare/Relationships -> Stacked Horizontal Bar Chart (Chart.js Canvas) contrasting Master/PhD vs Bachelor shares across AI roles. 4. Undergrad Career Paths Evaluation -> Compare -> Multi-metric Grouped Bar Chart (Chart.js Canvas) + JS Dynamic Career Filter Cards. Confirmed NO SVG and NO Mermaid JS used. -->
+<!-- Application Structure Plan: Designed as a 6-module Interactive Mentor Command Dashboard ("0. 指导老师军令状" -> "1. 分数线与保公办测算" -> "2. 四科立体考点作战舱[高数Ⅰ/英语/计算机/语文]" -> "3. 四阶段路线与上岸学习法" -> "4. 每日作息与习惯监督" -> "5. 中国AI就业真相" -> "6. 本科AI就业决策矩阵"). The centerpiece Section 2 uses multi-dimensional JS state to dynamically synchronize subject tabs, Chart.js weight visualizations, exam-type breakdowns, mastery progress tracking, and interactive micro-quizzes. -->
+<!-- Visualization & Content Choices: 1. Shandong CS/AI Score Trends -> Bar Chart (Chart.js Canvas). 2. Dynamic 4-Subject Exam Weight Breakdown -> Dynamically updated Horizontal Bar Chart (Chart.js Canvas) + Interactive Module Inspector + Instant Micro-Quiz. 3. Subject Effort Allocation -> Doughnut Chart (Chart.js Canvas). 4. Daily Habit Tracker -> Interactive JS Checkboxes. 5. AI Job Thresholds & Career Matrix -> Stacked & Grouped Bar Charts (Chart.js Canvas). Confirmed NO SVG and NO Mermaid JS used. -->
 <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 
     <header class="sticky top-0 z-50 bg-stone-50/95 backdrop-blur border-b border-stone-200 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-2">
-                <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-teal-700 text-white font-bold text-sm">AI</span>
+                <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-teal-700 text-white font-bold text-sm shadow-sm">师</span>
                     <div>
-                        <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">山东专升本“保公办”与AI就业深度调研</h1>
-                        <p class="text-xs text-slate-500 hidden sm:block">从学历跃迁到工程落地的全景决策指南</p>
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">山东专升本“保公办”全科立体督导手册</h1>
+                        <p class="text-xs text-slate-500 hidden sm:block">四科考纲交互拆解 • 随堂真题抽查 • 习惯约束与AI就业规划</p>
                     </div>
                 </div>
-                <nav class="flex flex-wrap gap-1 sm:gap-2 text-xs sm:text-sm font-medium">
-                    <a href="#sec-exam" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">1. 分数线与测算</a>
-                    <a href="#sec-roadmap" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">2. 保公办路线</a>
-                    <a href="#sec-reality" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">3. AI就业真相</a>
-                    <a href="#sec-career" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">4. 破局方向矩阵</a>
+                <nav class="flex flex-wrap gap-1 sm:gap-1.5 text-xs font-medium">
+                    <a href="#sec-exam" class="px-2 py-1.5 rounded-md text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">1. 分数测算</a>
+                    <a href="#sec-subjects" class="px-2.5 py-1.5 rounded-md text-white bg-indigo-700 hover:bg-indigo-800 transition font-semibold shadow-sm">2. 四科立体考点</a>
+                    <a href="#sec-roadmap" class="px-2 py-1.5 rounded-md text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">3. 路线与方法</a>
+                    <a href="#sec-habits" class="px-2 py-1.5 rounded-md text-amber-800 bg-amber-50/90 hover:bg-amber-100 transition font-semibold">4. 作息与监督</a>
+                    <a href="#sec-reality" class="px-2 py-1.5 rounded-md text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">5. AI就业真相</a>
+                    <a href="#sec-career" class="px-2 py-1.5 rounded-md text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">6. 就业方向</a>
                 </nav>
             </div>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
 
-        <section class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
-            <div class="max-w-3xl">
-                <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-semibold mb-3">核心研究结论摘要</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">破局公式：死磕“高数Ⅰ+校荐资格”保公办，转向“AI应用工程”抢饭碗</h2>
-                <p class="text-slate-600 text-sm sm:text-base mb-6">
-                    山东专升本统考四门公共课（总分400分），计算机与人工智能大类竞争极为激烈，公办本科录取率长期维持在较低水位。而在就业端，中国AI产业已从“大模型基建期”全面进入“行业应用落地期”，纯算法岗对本科生关闭大门，但<strong>AI应用开发、RAG工程与AI全栈方向</strong>正释放大量务实岗位。
-                </p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
-                    <div class="text-xs text-slate-500 font-medium mb-1">🎯 山东AI/计科保公办安全线</div>
-                    <div class="text-2xl font-bold text-teal-700">290 - 310 分</div>
-                    <div class="text-xs text-slate-500 mt-1">满分400分（省控线约175分）</div>
+        <section class="bg-slate-900 text-stone-100 rounded-2xl p-6 sm:p-8 shadow-md border border-slate-800">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-3 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-xs font-semibold border border-teal-500/30">
+                        <span>📢 指导老师开篇训话与目标锁定</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug">
+                        “公办本科没有偏科生！四门统考科科都是硬仗，从今天起按考点逐个击破！”
+                    </h2>
+                    <p class="text-stone-300 text-xs sm:text-sm leading-relaxed">
+                        同学你好，山东专升本人工智能专业统考<strong>高等数学Ⅰ、公共英语、计算机文化基础、大学语文</strong>四门（各100分，总分400分）。很多同学死磕数学却在计算机细节或英语阅读上丢分，最终与公办失之交臂。<strong>我们的铁律目标是：总分冲刺295+，四科均衡拔高！</strong>我在下方为你搭建了<strong>“四科立体考点作战舱”</strong>，不仅拆透了每一科的山东考纲分值与命题陷阱，还给你准备了随堂抽查题，学完一个模块立刻自测过关！
+                    </p>
                 </div>
-                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
-                    <div class="text-xs text-slate-500 font-medium mb-1">📐 决定公办与民办的分水岭</div>
-                    <div class="text-2xl font-bold text-indigo-700">高等数学 Ⅰ</div>
-                    <div class="text-xs text-slate-500 mt-1">AI专业必考，拉分幅度可达40+分</div>
-                </div>
-                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
-                    <div class="text-xs text-slate-500 font-medium mb-1">🏢 核心算法岗硕士及以上占比</div>
-                    <div class="text-2xl font-bold text-amber-600">91.5%</div>
-                    <div class="text-xs text-slate-500 mt-1">本科生切勿盲目死磕底层模型训练</div>
-                </div>
-                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
-                    <div class="text-xs text-slate-500 font-medium mb-1">🚀 本科生最优切入赛道</div>
-                    <div class="text-2xl font-bold text-slate-900">AI应用与全栈</div>
-                    <div class="text-xs text-slate-500 mt-1">Agent编排 / RAG知识库 / 后端开发</div>
+                <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 sm:p-5 lg:w-80 shrink-0 space-y-2.5">
+                    <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">⚡ 指导老师“三不准”铁律</div>
+                    <ul class="text-xs text-stone-200 space-y-2">
+                        <li class="flex items-start gap-2">
+                            <span class="text-rose-400 font-bold">✕</span>
+                            <span><strong>不准只看网课不动笔：</strong>高数手算草稿纸每天不少于3张，计算机必须真机实操。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-rose-400 font-bold">✕</span>
+                            <span><strong>不准把手机带进自习区：</strong>学习时段开启物理隔离，拒绝任何短视频消耗专注力。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-rose-400 font-bold">✕</span>
+                            <span><strong>不准丢掉校荐生资格：</strong>专科期末成绩死守前60%，绝不给自己留“自荐加试”的风险。</span>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -90,13 +100,13 @@
         <section id="sec-exam" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
             <div>
                 <div class="flex items-center gap-2 text-teal-700 font-semibold text-sm mb-1">
-                    <span>模块一</span>
+                    <span>第一步：认清靶心</span>
                     <span>•</span>
-                    <span>升学壁垒量化分析</span>
+                    <span>分数线与目标拆解</span>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">山东专升本竞争格局与“保公办”目标分测算</h2>
                 <p class="text-slate-600 text-sm sm:text-base">
-                    本模块展示了近五年山东专升本计算机/人工智能大类的分数线演变规律。过“省控线”仅意味着拥有民办本科（学费2万-3万/年）的填报资格；若想进入学费亲民、教学资源扎实的<strong>公办本科</strong>（如齐鲁工业大学、山东建筑大学、临沂大学、鲁东大学等），总分必须稳定在285分以上。您可以通过右侧的<strong>交互式目标分模拟器</strong>规划各科得分。
+                    过“省控线”只能去高学费民办（年学费2.4万+），<strong>285分是公办门槛，295分以上才是公办安全区</strong>。拖动右侧滑块，把总分压力精确拆解到四门学科上。
                 </p>
             </div>
 
@@ -110,7 +120,7 @@
                         <canvas id="scoreTrendChart"></canvas>
                     </div>
                     <p class="text-xs text-slate-500 mt-3 leading-relaxed">
-                        💡 <strong>数据解读：</strong>公办最低投档线（如菏泽学院、枣庄学院等院校部分专业）通常高于省控线90-105分；而稳妥保公办（可挑选省内主流公办院校）则需要达到295分左右。
+                        💡 <strong>老师划重点：</strong>公办最低投档线通常高于省控线90-105分；而稳妥保公办（可挑选齐鲁工大、山建大、临大、鲁东等主流公办）必须达到295分左右。
                     </p>
                 </div>
 
@@ -119,66 +129,236 @@
                         <h3 class="font-bold text-slate-800 text-sm sm:text-base">🎛️ “保公办”四科目标分模拟器</h3>
                         <span id="sim-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800">稳妥保公办</span>
                     </div>
-                    <p class="text-xs text-slate-500">拖动滑块模拟您的各科目标分数，实时评估公办录取把握度：</p>
+                    <p class="text-xs text-slate-500">拖动滑块设定你的各科底线目标，老师实时诊断：</p>
 
                     <div class="space-y-3 text-sm">
                         <div>
                             <div class="flex justify-between mb-1">
-                                <span class="font-medium text-slate-700">高等数学 Ⅰ（拉分核心）</span>
+                                <span class="font-medium text-slate-700">高等数学 Ⅰ（生死分水岭）</span>
                                 <span class="font-bold text-indigo-700"><span id="val-math">78</span> / 100</span>
                             </div>
                             <input type="range" id="input-math" min="30" max="100" value="78" class="w-full accent-indigo-700 cursor-pointer">
                         </div>
                         <div>
                             <div class="flex justify-between mb-1">
-                                <span class="font-medium text-slate-700">公共英语（长期积累）</span>
+                                <span class="font-medium text-slate-700">公共英语（阅读与翻译护城河）</span>
                                 <span class="font-bold text-teal-700"><span id="val-eng">72</span> / 100</span>
                             </div>
                             <input type="range" id="input-eng" min="30" max="100" value="72" class="w-full accent-teal-700 cursor-pointer">
                         </div>
                         <div>
                             <div class="flex justify-between mb-1">
-                                <span class="font-medium text-slate-700">计算机文化基础（高分基石）</span>
-                                <span class="font-bold text-teal-700"><span id="val-comp">78</span> / 100</span>
+                                <span class="font-medium text-slate-700">计算机文化基础（细节拿高分）</span>
+                                <span class="font-bold text-sky-700"><span id="val-comp">78</span> / 100</span>
                             </div>
-                            <input type="range" id="input-comp" min="40" max="100" value="78" class="w-full accent-teal-700 cursor-pointer">
+                            <input type="range" id="input-comp" min="40" max="100" value="78" class="w-full accent-sky-700 cursor-pointer">
                         </div>
                         <div>
                             <div class="flex justify-between mb-1">
-                                <span class="font-medium text-slate-700">大学语文（背诵与作文）</span>
-                                <span class="font-bold text-teal-700"><span id="val-chn">70</span> / 100</span>
+                                <span class="font-medium text-slate-700">大学语文（模块+作文稳分）</span>
+                                <span class="font-bold text-amber-700"><span id="val-chn">70</span> / 100</span>
                             </div>
-                            <input type="range" id="input-chn" min="40" max="100" value="70" class="w-full accent-teal-700 cursor-pointer">
+                            <input type="range" id="input-chn" min="40" max="100" value="70" class="w-full accent-amber-700 cursor-pointer">
                         </div>
                     </div>
 
                     <div class="pt-3 border-t border-stone-200">
                         <div class="flex items-baseline justify-between mb-2">
-                            <span class="text-sm font-semibold text-slate-700">预测总分：</span>
+                            <span class="text-sm font-semibold text-slate-700">目标总分：</span>
                             <span class="text-3xl font-extrabold text-slate-900"><span id="sim-total">298</span> <span class="text-sm font-normal text-slate-500">/ 400</span></span>
                         </div>
                         <div id="sim-advice" class="p-3 rounded-lg bg-white border border-stone-200 text-xs text-slate-700 leading-relaxed">
-                            当前配置非常均衡！高数Ⅰ达到78分已超越75%的竞争者，配合计算机基础的高分，基本锁定省内优质公办本科人工智能专业。
+                            【老师诊断】当前配置非常扎实！高数Ⅰ达到78分已超越75%的对手，配合计算机基础的高分，基本锁定省内优质公办本科人工智能专业。
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="sec-roadmap" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <section id="sec-subjects" class="bg-white rounded-2xl border-2 border-indigo-200 p-6 sm:p-8 shadow-md space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 pb-5">
+                <div>
+                    <div class="flex items-center gap-2 text-indigo-700 font-semibold text-sm mb-1">
+                        <span>第二步：全科考纲立体穿透</span>
+                        <span>•</span>
+                        <span>山东统考四门学科深度交互拆解</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-1">四科核心考点作战舱（点击切换学科与知识模块）</h2>
+                    <p class="text-slate-600 text-xs sm:text-sm">
+                        严格依据<strong>山东省教育招生考试院最新考纲</strong>编写。切换下方四门学科，左侧动态呈现<strong>模块分值权重图与试卷结构</strong>，右侧点击具体模块即可查看<strong>高频考点、命题陷阱、老师指令及随堂抽查真题</strong>！
+                    </p>
+                </div>
+                <div class="bg-stone-100 px-3.5 py-2 rounded-xl border border-stone-200 shrink-0">
+                    <div class="text-xs text-slate-500 mb-1 flex justify-between gap-4">
+                        <span>全科考点掌握进度</span>
+                        <span id="overall-mastery-text" class="font-bold text-indigo-700">0 / 21 模块已通关</span>
+                    </div>
+                    <div class="w-48 h-2 bg-stone-200 rounded-full overflow-hidden">
+                        <div id="overall-mastery-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="subject-switcher">
+                <button data-sub="math" class="sub-tab-btn p-3.5 rounded-xl border-2 text-left transition-all bg-indigo-700 text-white border-indigo-700 shadow-md">
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg">📐</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-white/20">目标 78+</span>
+                    </div>
+                    <div class="font-bold text-sm sm:text-base mt-1">高等数学 Ⅰ</div>
+                    <div class="text-xs opacity-85 mt-0.5">6大模块 • 理工类最高难度</div>
+                </button>
+                <button data-sub="eng" class="sub-tab-btn p-3.5 rounded-xl border-2 text-left transition-all bg-stone-50 text-slate-800 border-stone-200 hover:border-teal-500">
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg">🔤</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800">目标 72+</span>
+                    </div>
+                    <div class="font-bold text-sm sm:text-base mt-1">公共英语</div>
+                    <div class="text-xs text-slate-500 mt-0.5">5大题型 • 无听力重阅读翻译</div>
+                </button>
+                <button data-sub="comp" class="sub-tab-btn p-3.5 rounded-xl border-2 text-left transition-all bg-stone-50 text-slate-800 border-stone-200 hover:border-sky-500">
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg">💻</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">目标 80+</span>
+                    </div>
+                    <div class="font-bold text-sm sm:text-base mt-1">计算机文化基础</div>
+                    <div class="text-xs text-slate-500 mt-0.5">5大模块 • 极度考察操作细节</div>
+                </button>
+                <button data-sub="chn" class="sub-tab-btn p-3.5 rounded-xl border-2 text-left transition-all bg-stone-50 text-slate-800 border-stone-200 hover:border-amber-500">
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg">📜</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">目标 70+</span>
+                    </div>
+                    <div class="font-bold text-sm sm:text-base mt-1">大学语文</div>
+                    <div class="text-xs text-slate-500 mt-0.5">5大板块 • 应用文与大作文占40分</div>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2">
+                <div class="lg:col-span-5 bg-stone-50 rounded-xl p-4 sm:p-5 border border-stone-200 space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 id="sub-chart-title" class="font-bold text-slate-900 text-sm sm:text-base">📐 高等数学Ⅰ模块分值权重（100分）</h3>
+                        </div>
+                        <p id="sub-paper-structure" class="text-xs text-slate-600 bg-white p-2.5 rounded-lg border border-stone-200">
+                            <strong>试卷结构：</strong>选择题(15分) + 填空题(15分) + 计算题(48分) + 应用与证明题(22分)，考试时间120分钟。
+                        </p>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="dynamicSubjectChart"></canvas>
+                    </div>
+
+                    <div id="sub-mentor-macro" class="p-3.5 rounded-xl bg-indigo-950 text-stone-100 text-xs leading-relaxed space-y-1">
+                        <div class="font-bold text-amber-400">👨‍🏫 指导老师全科宏观策略：</div>
+                        <p id="sub-macro-text">前三大模块（极限导数、一元积分、常微分方程）合计占58分，套路固定必须拿48分以上；后三大模块主攻基础计算，稳拿28分即可突破75+大关！</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-4">
+                    <div>
+                        <div class="text-xs font-bold text-slate-500 mb-2">👇 点击选择具体知识模块进行深度学习与自测：</div>
+                        <div id="module-pill-container" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <div class="bg-stone-50 rounded-xl p-5 border border-stone-200 space-y-4 card-3d">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+                            <div>
+                                <h3 id="mod-detail-title" class="font-bold text-slate-900 text-base sm:text-lg">模块标题</h3>
+                                <span id="mod-detail-badge" class="inline-block mt-1 px-2.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-xs font-bold">分值权重</span>
+                            </div>
+                            <button id="toggle-mastery-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 bg-white text-slate-700 border-stone-300 hover:bg-teal-50 hover:border-teal-500">
+                                <span id="mastery-icon">⬜</span>
+                                <span id="mastery-btn-label">标记为“已吃透”</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-3 text-xs">
+                            <div class="bg-white p-3.5 rounded-lg border border-stone-200">
+                                <div class="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
+                                    <span>📌</span>
+                                    <span>山东统考高频核心考点：</span>
+                                </div>
+                                <p id="mod-detail-points" class="text-slate-700 leading-relaxed"></p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="bg-rose-50/70 p-3.5 rounded-lg border border-rose-200/80">
+                                    <div class="font-bold text-rose-900 mb-1 flex items-center gap-1.5">
+                                        <span>💣</span>
+                                        <span>命题陷阱与易错雷区：</span>
+                                    </div>
+                                    <p id="mod-detail-trap" class="text-rose-950/85 leading-relaxed"></p>
+                                </div>
+                                <div class="bg-teal-50/70 p-3.5 rounded-lg border border-teal-200/80">
+                                    <div class="font-bold text-teal-900 mb-1 flex items-center gap-1.5">
+                                        <span>👨‍🏫</span>
+                                        <span>指导老师通关死命令：</span>
+                                    </div>
+                                    <p id="mod-detail-order" class="text-teal-950/90 leading-relaxed"></p>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900 text-stone-100 p-4 rounded-xl border border-slate-800 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-amber-400 text-xs">⚡ 指导老师随堂抽查（山东真题风格自测）</span>
+                                    <span class="text-xs text-slate-400">点击选项检验掌握度</span>
+                                </div>
+                                <p id="quiz-question" class="text-xs sm:text-sm font-medium text-white leading-relaxed"></p>
+                                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"></div>
+                                <div id="quiz-feedback" class="hidden p-2.5 rounded-lg text-xs leading-relaxed"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-roadmap" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-8">
             <div>
                 <div class="flex items-center gap-2 text-teal-700 font-semibold text-sm mb-1">
-                    <span>模块二</span>
+                    <span>第三步：科学执行</span>
                     <span>•</span>
-                    <span>备考时间轴与精力分配</span>
+                    <span>时间轴与上岸学长学习法</span>
                 </div>
-                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">“保公办”四阶段最佳学习路线与避坑指南</h2>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">四阶段“保公办”作战地图与高分上岸学习方法</h2>
                 <p class="text-slate-600 text-sm sm:text-base">
-                    想要“保公办”，必须在制度与学科双重维度建立护城河。制度上，大一、大二必须确保综合素质测评成绩位列<strong>专业前60%</strong>以拿到“校荐生”资格（避免自荐生专业加试的不确定性）；学科上，遵循“得高数Ⅰ与英语者得公办”的原则分配复习精力。点击下方阶段按钮查看详细执行清单。
+                    光有努力不够，方向错了越努力越绝望。我总结了历年考上齐鲁工大、山建大、青理工等公办院校的学长学姐<strong>最有效的四套学习方法</strong>，配合四阶段时间轴，你直接照做即可。
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200 space-y-2 card-3d">
+                    <div class="inline-block px-2 py-0.5 rounded bg-indigo-700 text-white text-xs font-bold">高数提分法</div>
+                    <h3 class="font-bold text-slate-900 text-sm">“三遍刷题 + 错题溯源法”</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>第一遍</strong>遮住答案独立做，卡壳超过5分钟看解析并标红星；<strong>第二遍</strong>隔3天重做红星题，写出每一步用到的公式定理；<strong>第三遍</strong>考前只刷错题本。严禁只看不算！
+                    </p>
+                </div>
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200 space-y-2 card-3d">
+                    <div class="inline-block px-2 py-0.5 rounded bg-teal-700 text-white text-xs font-bold">英语提分法</div>
+                    <h3 class="font-bold text-slate-900 text-sm">“真题语境滚动词法”</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        山东英语没有听力，阅读和翻译占60分！每天早晚各背30分钟核心3500词。每天精做1篇阅读理解，把文章里的<strong>熟词僻义、长难句主谓宾划分、同义替换词</strong>摘抄到本子上早读背诵。
+                    </p>
+                </div>
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200 space-y-2 card-3d">
+                    <div class="inline-block px-2 py-0.5 rounded bg-sky-700 text-white text-xs font-bold">计算机提分法</div>
+                    <h3 class="font-bold text-slate-900 text-sm">“真机实操 + 思维导图法”</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        山东计算机考得极细（如Word/Excel菜单选项卡位置、快捷键、进制转换）。学习Office章节时<strong>必须打开电脑亲自点一遍菜单</strong>；网络协议与操作系统用思维导图串联记忆，刷透历年真题题库。
+                    </p>
+                </div>
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200 space-y-2 card-3d">
+                    <div class="inline-block px-2 py-0.5 rounded bg-amber-600 text-white text-xs font-bold">语文提分法</div>
+                    <h3 class="font-bold text-slate-900 text-sm">“模块拆解 + 模板化写作”</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        大学语文别盲目背整本书！分四大块突破：<strong>文学常识（编口诀速记）、文言文（死磕考纲规定篇目实词虚词）、应用文（背熟12种公文格式与称谓）、大作文（准备5套万能议论文框架与人物素材）</strong>。
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2 border-t border-stone-100">
                 <div class="lg:col-span-7 space-y-4">
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="phase-tabs">
                         <button data-phase="0" class="phase-btn px-3 py-2.5 rounded-xl text-left border transition bg-teal-700 text-white border-teal-700 shadow-sm">
@@ -203,24 +383,24 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
                             <div>
                                 <h3 id="phase-title" class="text-lg font-bold text-slate-900">阶段一：大一至大二下学期（资格锁定与底层铺垫）</h3>
-                                <p id="phase-goal" class="text-xs text-teal-700 font-semibold mt-0.5">核心目标：稳拿“校荐生”资格 + 攻克英语四级 + 掌握Python/C语言基础</p>
+                                <p id="phase-goal" class="text-xs text-teal-700 font-semibold mt-0.5">核心目标：稳拿“校荐生”资格 + 攻克英语四级 + 掌握高数上册基础</p>
                             </div>
                             <span id="phase-hours" class="px-2.5 py-1 rounded-md bg-white border border-stone-200 text-xs font-medium text-slate-700">日均投入：2-3 小时</span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                             <div class="bg-white p-3.5 rounded-lg border border-stone-200">
-                                <div class="font-bold text-slate-800 mb-2">✅ 核心执行任务</div>
+                                <div class="font-bold text-slate-800 mb-2">✅ 指导老师阶段指令</div>
                                 <ul id="phase-tasks" class="space-y-1.5 text-slate-600 text-xs list-disc list-inside">
-                                    <li>期末考试不挂科，积极参与院级活动，确保综测排名前60%（校荐生死线）。</li>
+                                    <li>期末考试绝不挂科，积极参与院级活动，确保综测排名前60%（校荐生死线）。</li>
                                     <li>背诵专升本核心3500词，争取大二下通过大学英语四级（降维打击专升本英语）。</li>
-                                    <li>提前预习《高等数学》上册（函数、极限、导数），消除畏难情绪。</li>
+                                    <li>提前学完《高等数学》上册（极限、导数、不定积分），建立计算手感。</li>
                                     <li>认真学习专科阶段的《Python程序设计》与《数据结构》基础。</li>
                                 </ul>
                             </div>
                             <div class="bg-amber-50/60 p-3.5 rounded-lg border border-amber-200/80">
-                                <div class="font-bold text-amber-900 mb-2">⚠️ 常见致命误区</div>
+                                <div class="font-bold text-amber-900 mb-2">⚠️ 老师严厉警告的误区</div>
                                 <ul id="phase-pitfalls" class="space-y-1.5 text-amber-900/80 text-xs list-disc list-inside">
-                                    <li>忽视专科期末成绩，导致沦为“自荐生”，被迫参加公办院校高难度专业加试。</li>
+                                    <li>忽视专科期末成绩，沦为“自荐生”后被迫参加公办院校高难度专业加试。</li>
                                     <li>大一过早陷入低效死记硬背语文/计算机，却把最耗时的数学拖到大三。</li>
                                     <li>沉迷刷网课不动手做题，高数Ⅰ看懂视频不等于考场能算对。</li>
                                 </ul>
@@ -230,14 +410,115 @@
                 </div>
 
                 <div class="lg:col-span-5 bg-stone-50 rounded-xl p-4 sm:p-5 border border-stone-200">
-                    <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-1">⏱️ 备考黄金期精力分配建议</h3>
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-1">⏱️ 备考黄金期四科精力分配建议</h3>
                     <p class="text-xs text-slate-500 mb-3">基于“提分边际效应”与“拉分权重”测算</p>
                     <div class="chart-container">
                         <canvas id="effortChart"></canvas>
                     </div>
-                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">
-                        📌 <strong>策略提示：</strong>计算机基础与大学语文属于“高投入高回报”的记忆型科目，在考前4个月集中发力即可冲刺75+；而高数Ⅰ（40%）与英语（25%）需要长达8-10个月的连续思维训练。
-                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-habits" class="bg-white rounded-2xl border-2 border-amber-400/70 p-6 sm:p-8 shadow-sm space-y-6">
+            <div>
+                <div class="flex items-center gap-2 text-amber-700 font-semibold text-sm mb-1">
+                    <span>第四步：日常约束与自律养成</span>
+                    <span>•</span>
+                    <span>指导老师每日作息与习惯监督</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">公办上岸作息规律表与“每日习惯执行打卡器”</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    决定你能不能考上公办的，不是你某一天学了12个小时，而是你能不能<strong>连续200天保持稳定、规律、高专注度的学习节奏</strong>。下面是我为你制定的黄金作息表，以及每天睡前必须自我核查的8项核心习惯（点击右侧复选框进行今日自检）。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-6 bg-stone-50 rounded-xl p-4 sm:p-5 border border-stone-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">⏰ 指导老师推荐：全天高效学习规律表</h3>
+                        <span class="text-xs text-teal-700 font-semibold">有效专注 8.5 小时</span>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex items-start gap-3 p-2.5 rounded-lg bg-white border border-stone-200">
+                            <span class="font-bold text-teal-700 shrink-0 w-24">07:00 - 07:30</span>
+                            <div><strong class="text-slate-800">起床洗漱 + 吃早餐：</strong>禁止赖床刷短视频，早餐吃好蛋白质，唤醒大脑。</div>
+                        </div>
+                        <div class="flex items-start gap-3 p-2.5 rounded-lg bg-white border border-stone-200">
+                            <span class="font-bold text-teal-700 shrink-0 w-24">07:40 - 08:30</span>
+                            <div><strong class="text-slate-800">黄金早读记忆：</strong>背诵英语核心单词（新词40个+复习旧词）或大学语文古诗文默写。</div>
+                        </div>
+                        <div class="flex items-start gap-3 p-2.5 rounded-lg bg-indigo-50/60 border border-indigo-200">
+                            <span class="font-bold text-indigo-700 shrink-0 w-24">08:40 - 11:40</span>
+                            <div><strong class="text-indigo-950">【核心攻坚】高等数学Ⅰ：</strong>上午逻辑思维最清晰，集中3小时听课+大量刷计算题，草稿纸分区书写。</div>
+                        </div>
+                        <div class="flex items-start gap-3 p-2.5 rounded-lg bg-white border border-stone-200">
+                            <span class="font-bold text-slate-500 shrink-0 w-24">11:40 - 14:00</span>
+                            <div><strong class="text-slate-800">午餐 + 强制午休40分钟：</strong>下午不犯困的关键在于午休，严禁中午打游戏导致下午精神涣散。</div>
+                        </div>
+                        <div class="flex items-start gap-3 p-2.5 rounded-lg bg-white border border-stone-200">
+                            <span class="font-bold text-teal-700 shrink-0 w-24">14:10 - 16:30</span>
+                            <div><strong class="text-slate-800">公共英语专项训练：</strong>精做2篇阅读理解 + 翻译/语法长难句分析 + 积累高频句型。</div>
+                        </div>
+                        <div class="flex items-start gap-3 p-2.5 rounded-lg bg-white border border-stone-200">
+                            <span class="font-bold text-sky-700 shrink-0 w-24">16:40 - 18:00</span>
+                            <div><strong class="text-slate-800">计算机文化基础：</strong>看精讲章节 + 上机实操验证Office细节 + 刷对应章节选择题库。</div>
+                        </div>
+                        <div class="flex items-start gap-3 p-2.5 rounded-lg bg-white border border-stone-200">
+                            <span class="font-bold text-amber-700 shrink-0 w-24">19:00 - 21:30</span>
+                            <div><strong class="text-slate-800">大学语文 + 当日高数错题复盘：</strong>背诵文学常识与文言实词，重做白天做错的高数题。</div>
+                        </div>
+                        <div class="flex items-start gap-3 p-2.5 rounded-lg bg-white border border-stone-200">
+                            <span class="font-bold text-slate-600 shrink-0 w-24">21:30 - 22:30</span>
+                            <div><strong class="text-slate-800">运动放松 + 睡前复盘打卡：</strong>慢跑或散步20分钟释放压力，填写右侧习惯自检表，23:00前准时睡觉。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 bg-stone-50 rounded-xl p-4 sm:p-5 border border-stone-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">📋 每日必达习惯监督打卡（点击自检）</h3>
+                        <span id="habit-score-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">已完成 0 / 8 项</span>
+                    </div>
+                    <p class="text-xs text-slate-500">每天睡前如实勾选，满6项才算合格，满8项才是公办种子选手：</p>
+
+                    <div class="space-y-2 text-xs" id="habit-checklist">
+                        <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-white border border-stone-200 cursor-pointer hover:border-teal-500 transition">
+                            <input type="checkbox" class="habit-cb w-4 h-4 accent-teal-700 rounded">
+                            <span><strong>1. 早起准点率：</strong>7:30前完成起床洗漱，未因赖床耽误早读。</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-white border border-stone-200 cursor-pointer hover:border-teal-500 transition">
+                            <input type="checkbox" class="habit-cb w-4 h-4 accent-teal-700 rounded">
+                            <span><strong>2. 手机物理隔离：</strong>学习时段手机开启专注模式或远离视线，未刷短视频。</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-white border border-stone-200 cursor-pointer hover:border-teal-500 transition">
+                            <input type="checkbox" class="habit-cb w-4 h-4 accent-teal-700 rounded">
+                            <span><strong>3. 高数手算达标：</strong>独立完成至少20道高数练习题，草稿纸步骤清晰规范。</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-white border border-stone-200 cursor-pointer hover:border-teal-500 transition">
+                            <input type="checkbox" class="habit-cb w-4 h-4 accent-teal-700 rounded">
+                            <span><strong>4. 错题不过夜：</strong>当天做错的高数与计算机题目已标明错因并重算一遍。</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-white border border-stone-200 cursor-pointer hover:border-teal-500 transition">
+                            <input type="checkbox" class="habit-cb w-4 h-4 accent-teal-700 rounded">
+                            <span><strong>5. 英语词汇闭环：</strong>完成今日新单词背诵及昨日遗忘单词的滚动复习。</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-white border border-stone-200 cursor-pointer hover:border-teal-500 transition">
+                            <input type="checkbox" class="habit-cb w-4 h-4 accent-teal-700 rounded">
+                            <span><strong>6. 阅读精析习惯：</strong>精读至少1篇英语阅读，查清所有生词与长难句结构。</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-white border border-stone-200 cursor-pointer hover:border-teal-500 transition">
+                            <input type="checkbox" class="habit-cb w-4 h-4 accent-teal-700 rounded">
+                            <span><strong>7. 文科碎片记忆：</strong>完成今日大学语文文学常识/文言实词或计算机知识点背诵。</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-white border border-stone-200 cursor-pointer hover:border-teal-500 transition">
+                            <input type="checkbox" class="habit-cb w-4 h-4 accent-teal-700 rounded">
+                            <span><strong>8. 规律作息保障：</strong>23:00前放下手机准备入睡，保证次日7小时高质量睡眠。</span>
+                        </label>
+                    </div>
+
+                    <div id="mentor-feedback-box" class="p-3.5 rounded-xl bg-slate-900 text-stone-100 text-xs leading-relaxed">
+                        <strong>👨‍🏫 指导老师今日考评：</strong>还没有开始勾选吗？记住，公办本科是靠每一天的自律堆出来的。今天每完成一项，就立刻打勾，今晚睡前我要看到你至少完成6项以上！
+                    </div>
                 </div>
             </div>
         </section>
@@ -245,13 +526,13 @@
         <section id="sec-reality" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
             <div>
                 <div class="flex items-center gap-2 text-indigo-700 font-semibold text-sm mb-1">
-                    <span>模块三</span>
+                    <span>第五步：看清行业全局</span>
                     <span>•</span>
-                    <span>行业真相与学历门槛透视</span>
+                    <span>中国AI真实就业壁垒</span>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">中国人工智能真实就业现状：冰火两重天</h2>
                 <p class="text-slate-600 text-sm sm:text-base">
-                    很多学生选择人工智能专业时存在认知误区，以为本科毕业就能“训练大模型、做算法科学家”。中国AI就业市场的真实图景是<strong>高度分化的金字塔结构</strong>：塔尖的“模型研发与算法岗”学历内卷至硕士/博士（且卡985/211）；但塔身与塔基的“AI工程化落地、大模型应用开发与智能体集成”正处于人才缺口期，企业更看重工程代码能力与实战项目。
+                    老师不仅要管你考上公办，更要防止你升本后走错职业路线。中国AI就业市场呈<strong>高度分化的金字塔结构</strong>：塔尖的“模型研发与算法岗”学历内卷至硕士/博士（92%要求硕博）；但塔身与塔基的“AI工程化落地、大模型应用开发与智能体集成”正处于人才缺口期，本科生完全有机会凭借过硬代码能力拿高薪。
                 </p>
             </div>
 
@@ -273,7 +554,7 @@
                             <span>认清“第一学历”的真实影响边界</span>
                         </div>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            考上公办本科后，你的最高学历是<strong>全日制普通本科</strong>（学信网可查，标注“专科起点本科”）。国企、银行科技岗及一线互联网大厂管培生通常要求“统招全日制本科起（不含专升本）”；但<strong>广大中小型AI科技公司、垂直行业数字化团队、AI创业公司及外包研发中心</strong>完全认可专升本学历，面试核心考察项目实战与算法基础。
+                            考上公办本科后，你的最高学历是<strong>全日制普通本科</strong>（学信网可查，标注“专科起点本科”）。国企、银行科技岗及一线大厂管培生通常卡“统招全日制本科起（不含专升本）”；但<strong>广大AI科技公司、垂直行业数字化团队、AI创业公司及研发中心</strong>完全认可专升本学历，面试核心考察项目实战与工程能力。
                         </p>
                     </div>
                     <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
@@ -282,16 +563,16 @@
                             <span>大模型时代的“本科生新红利”</span>
                         </div>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            随着DeepSeek、通义千问等开源底座大模型成熟，95%的中国企业不再从零训练模型，而是急需懂<strong>RAG（检索增强生成）、Agent（智能体工作流）、Prompt工程、大模型微调部署（LoRA/vLLM）以及前后端联调</strong>的工程师。这正是本科AI专业学生实现弯道超车的黄金切入点。
+                            随着DeepSeek、通义千问等开源底座大模型成熟，95%的中国企业不再从零训练模型，而是急需懂<strong>RAG（检索增强生成）、Agent（智能体工作流）、Prompt工程、大模型微调部署（LoRA/vLLM）以及前后端联调</strong>的工程师。这是本科AI专业学生实现弯道超车的黄金切入点。
                         </p>
                     </div>
                     <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
                         <div class="flex items-center gap-2 font-bold text-slate-900 text-sm mb-1">
                             <span class="text-indigo-700">03</span>
-                            <span>大学后两年的“简历重塑法则”</span>
+                            <span>升入本科后的“两年简历重塑法则”</span>
                         </div>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            升入公办本科后的大三、大四只有两年时间（大四上即秋招）。切忌把时间浪费在纯理论水课上，必须在大三结束前完成<strong>至少2个完整的AI工程项目上线（附GitHub源码）</strong>，并争取1段垂直领域科技公司的实习经历。
+                            公办本科只有大三、大四两年时间（大四上即秋招）。考上公办只是新起点，入学后必须在大三结束前完成<strong>至少2个完整的AI工程项目上线（附GitHub源码）</strong>，并争取1段垂直领域科技公司的实习经历。
                         </p>
                     </div>
                 </div>
@@ -301,18 +582,18 @@
         <section id="sec-career" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
             <div>
                 <div class="flex items-center gap-2 text-teal-700 font-semibold text-sm mb-1">
-                    <span>模块四</span>
+                    <span>第六步：提前锚定未来</span>
                     <span>•</span>
-                    <span>毕业出路与技术栈选型</span>
+                    <span>本科AI专业四大出路</span>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">本科AI专业四大高性价比就业与深造方向</h2>
                 <p class="text-slate-600 text-sm sm:text-base">
-                    结合山东公办本科生的背景特点，我们筛选出四条经过市场验证的务实出路。您可以通过下方的<strong>个人倾向筛选器</strong>查看不同路线的起薪预期、核心技术栈以及简历加分项目建议，并通过多维对比图评估各方向的综合性价比。
+                    考上公办本科后，你未来的出路就在这四条赛道里。通过下方筛选器提前了解各方向的技术栈与起薪，让你现在的每一分努力都有清晰的终点。
                 </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 bg-stone-50 p-3 rounded-xl border border-stone-200" id="career-filters">
-                <span class="text-xs font-bold text-slate-600 mr-1">筛选适合我的方向：</span>
+                <span class="text-xs font-bold text-slate-600 mr-1">筛选未来发展路线：</span>
                 <button data-track="all" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">全部四条路线</button>
                 <button data-track="app" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition">🔥 首选：AI应用/全栈开发</button>
                 <button data-track="data" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition">🛡️ 稳健：AI后端与数据开发</button>
@@ -321,7 +602,7 @@
             </div>
 
             <div id="career-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div data-card="app" class="career-card rounded-xl border border-teal-200 bg-teal-50/30 p-5 space-y-3">
+                <div data-card="app" class="career-card rounded-xl border border-teal-200 bg-teal-50/30 p-5 space-y-3 card-3d">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <span class="px-2 py-0.5 rounded bg-teal-700 text-white text-xs font-bold">最推荐 • 需求爆发</span>
@@ -341,7 +622,7 @@
                     </div>
                 </div>
 
-                <div data-card="data" class="career-card rounded-xl border border-stone-200 bg-stone-50/60 p-5 space-y-3">
+                <div data-card="data" class="career-card rounded-xl border border-stone-200 bg-stone-50/60 p-5 space-y-3 card-3d">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <span class="px-2 py-0.5 rounded bg-indigo-700 text-white text-xs font-bold">基本盘大 • 抗风险强</span>
@@ -361,7 +642,7 @@
                     </div>
                 </div>
 
-                <div data-card="ops" class="career-card rounded-xl border border-stone-200 bg-stone-50/60 p-5 space-y-3">
+                <div data-card="ops" class="career-card rounded-xl border border-stone-200 bg-stone-50/60 p-5 space-y-3 card-3d">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <span class="px-2 py-0.5 rounded bg-slate-700 text-white text-xs font-bold">门槛友好 • 快速就业</span>
@@ -381,7 +662,7 @@
                     </div>
                 </div>
 
-                <div data-card="grad" class="career-card rounded-xl border border-amber-200 bg-amber-50/30 p-5 space-y-3">
+                <div data-card="grad" class="career-card rounded-xl border border-amber-200 bg-amber-50/30 p-5 space-y-3 card-3d">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-xs font-bold">学历跃迁 • 冲刺研发</span>
@@ -396,8 +677,8 @@
                         <strong>路线定位：</strong>公办本科毕业后直接考研（推荐考取不歧视专升本的211院校或省属计算机强校，如山东大学、中国海洋大学、齐鲁工大/山师等），用硕士学历彻底跨越“第一学历”限制，解锁国企研发及核心算法岗。
                     </p>
                     <div class="bg-white p-3 rounded-lg border border-stone-200 text-xs space-y-1.5">
-                        <div><strong class="text-slate-800">核心优势：</strong>专升本阶段打下的<strong>高数Ⅰ与英语</strong>基础，在考研数学与考研英语中具有极强的延续性优势。</div>
-                        <div><strong class="text-amber-700">行动建议：</strong>大三入学后即开始准备408计算机学科专业基础（数据结构、计组、操作系统、计网），切勿裸考。</div>
+                        <div><strong class="text-slate-800">核心优势：</strong>你现在死磕下来的<strong>高数Ⅰ与英语</strong>基础，在考研数学与考研英语中具有极强的延续性优势。</div>
+                        <div><strong class="text-amber-700">老师提醒：</strong>升本成功后的暑假即开始准备408计算机学科专业基础（数据结构、计组、操作系统、计网）。</div>
                     </div>
                 </div>
             </div>
@@ -415,10 +696,10 @@
 
     </main>
 
-    <footer class="bg-stone-100 border-t border-stone-200 py-6 mt-12">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500 space-y-1">
-            <p>山东专升本政策规则与人工智能行业就业趋势综合分析报告 • 仅供学业与职业规划参考</p>
-            <p>核心行动法则：校荐资格保底线 + 高数英语拉差距 + 开源项目敲大门</p>
+    <footer class="bg-slate-900 text-stone-300 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs space-y-2">
+            <p class="text-sm font-bold text-white">👨‍🏫 指导老师结语：道阻且长，行则将至；行而不辍，公办可期！</p>
+            <p class="text-stone-400">把这份网页收藏到手机桌面，每天对照四科考点作战舱、作息表和打卡清单执行，明年的公办本科录取通知书一定有你的名字。</p>
         </div>
     </footer>
 
@@ -441,7 +722,573 @@
             }
         };
 
-        function initCharts() {
+        const subjectsDatabase = {
+            math: {
+                name: '高等数学 Ⅰ',
+                icon: '📐',
+                chartTitle: '📐 高等数学Ⅰ六大模块分值权重（总分100分）',
+                paperStructure: '<strong>山东统考试卷结构：</strong>选择题(5题×3分=15分) + 填空题(5题×3分=15分) + 计算题(8题×6分=48分) + 应用与证明题(3题共22分)，满分100分。',
+                macroStrategy: '前三大模块（极限导数、一元积分、常微分方程）合计占58分，套路固定必须拿48分以上；后三大模块（空间几何、多元微积分、无穷级数）主攻基础计算，稳拿28分即可突破75+大关！',
+                accentColor: '#4338ca',
+                barColors: ['#4338ca', '#4f46e5', '#0f766e', '#0d9488', '#0284c7', '#d97706'],
+                modules: [
+                    {
+                        id: 'math-0',
+                        shortTitle: '1. 函数极限与导数 (24分)',
+                        title: '模块一：函数、极限、连续与一元微分学',
+                        weight: 24,
+                        badge: '约 24 分 • 绝对基石',
+                        points: '两个重要极限、等价无穷小替换（熟背泰勒展开前3项）、洛必达法则求“0/0”和“∞/∞”型极限；间断点分类（第一类可去/跳跃，第二类无穷/振荡）；复合函数链式求导、隐函数求导、参数方程求导；单调性与极值、拐点、渐近线及罗尔/拉格朗日中值定理证明。',
+                        trap: '加减法中滥用等价无穷小替换（仅乘除因子可替换）；使用洛必达法则前未验证是否满足未定式条件，导致越求越繁甚至算错。',
+                        order: '等价无穷小替换表和基本求导公式表必须做到3秒内条件反射写出！每天早晚各练5道综合求极限与求导题。',
+                        quiz: {
+                            q: '【真题抽查】当 x → 0 时，若 (1 - cos x) 与 a·x² 是等价无穷小，则常数 a 的值为（ ）',
+                            options: ['A. 1', 'B. 1/2', 'C. -1/2', 'D. 2'],
+                            answer: 1,
+                            explain: '正确选项 B！这是山东高数Ⅰ最高频的等价无穷小公式：当 x → 0 时，1 - cos x ~ (1/2)x²，因此 a = 1/2。必须死记硬背！'
+                        }
+                    },
+                    {
+                        id: 'math-1',
+                        shortTitle: '2. 一元函数积分学 (22分)',
+                        title: '模块二：一元函数积分学（不定积分与定积分）',
+                        weight: 22,
+                        badge: '约 22 分 • 必考大题',
+                        points: '第一类换元法（凑微分法）、第二类换元法（三角代换、根式代换）、分部积分法（口诀：“反对幂三指”确定u和dv）；变上限积分求导（必考选择或计算题）；定积分几何应用（平面图形面积、绕x轴/y轴旋转体体积）；反常积分敛散性判断。',
+                        trap: '计算不定积分最后忘记加常数“+C”；定积分换元时忘记同步更改积分上下限；求旋转体体积时把 π∫f²(x)dx 漏掉平方或 π。',
+                        order: '变上限积分求导公式和分部积分公式是山东计算题的必考常客，每天至少独立手算5道综合积分题培养凑微分手感。',
+                        quiz: {
+                            q: '【真题抽查】计算定积分 ∫[-1, 1] (x³·cos x + 2) dx 的值为（ ）',
+                            options: ['A. 0', 'B. 2', 'C. 4', 'D. 2 + 2sin1'],
+                            answer: 2,
+                            explain: '正确选项 C！利用对称区间奇偶性简化：被积函数中 x³·cos x 是奇函数，在 [-1, 1] 上积分为 0；常数 2 是偶函数，积分为 2×2 = 4。'
+                        }
+                    },
+                    {
+                        id: 'math-2',
+                        shortTitle: '3. 常微分方程 (12分)',
+                        title: '模块三：常微分方程',
+                        weight: 12,
+                        badge: '约 12 分 • 送分模块',
+                        points: '一阶可分离变量微分方程、齐次微分方程、一阶线性非齐次微分方程（通解公式）；二阶常系数齐次线性微分方程（特征根三种情况：两不等实根、两相等实根、共轭复根）；二阶常系数非齐次线性微分方程（特解形式设定）。',
+                        trap: '一阶线性非齐次微分方程通解公式中的正负号记反；二阶非齐次设特解时，忘记检查自由项中的 λ 是否为特征方程的根（重根需乘 x^k）。',
+                        order: '这是高数Ⅰ里套路最死的章节！认出方程类型、套对公式就能拿满分，这12分我要求你至少拿到10分以上！',
+                        quiz: {
+                            q: '【真题抽查】微分方程 y″ - 4y′ + 4y = 0 的通解为（ ）',
+                            options: ['A. y = (C₁ + C₂x)e^(2x)', 'B. y = C₁e^(2x) + C₂e^(-2x)', 'C. y = C₁e^(2x)', 'D. y = (C₁ + C₂x)e^(-2x)'],
+                            answer: 0,
+                            explain: '正确选项 A！特征方程 r² - 4r + 4 = 0，解得二重实根 r₁ = r₂ = 2，二重实根对应的通解形式为 y = (C₁ + C₂x)e^(rx)。'
+                        }
+                    },
+                    {
+                        id: 'math-3',
+                        shortTitle: '4. 空间解析几何 (10分)',
+                        title: '模块四：向量代数与空间解析几何（高数Ⅰ特有）',
+                        weight: 10,
+                        badge: '约 10 分 • 高数Ⅰ专属',
+                        points: '向量的数量积（点乘判垂直）与向量积（叉乘求公垂向量与平行四边形面积）；平面方程（点法式、一般式）与空间直线方程（对称式、参数式）；点到平面的距离公式；常见二次曲面（旋转曲面、柱面）方程。',
+                        trap: '把平面法向量与直线方向向量的垂直/平行判别条件混淆（直线与平面平行时，方向向量与法向量是垂直的，即点积为0！）。',
+                        order: '掌握点乘、叉乘计算以及点法式平面方程求解，这部分只考基础题，属于必须拿下的送分题。',
+                        quiz: {
+                            q: '【真题抽查】过点 (1, -1, 2) 且与平面 2x - y + 3z - 5 = 0 平行的平面方程为（ ）',
+                            options: ['A. 2x - y + 3z - 9 = 0', 'B. 2x - y + 3z + 9 = 0', 'C. x - y + 2z - 9 = 0', 'D. 2x + y + 3z - 7 = 0'],
+                            answer: 0,
+                            explain: '正确选项 A！两平面平行则法向量相同，均为 n = (2, -1, 3)。代入点法式：2(x - 1) - 1(y + 1) + 3(z - 2) = 0，化简得 2x - y + 3z - 9 = 0。'
+                        }
+                    },
+                    {
+                        id: 'math-4',
+                        shortTitle: '5. 多元函数微积分 (18分)',
+                        title: '模块五：多元函数微积分学（高数Ⅰ核心难点）',
+                        weight: 18,
+                        badge: '约 18 分 • 压轴常客',
+                        points: '二元函数偏导数与全微分计算、多元复合函数链式求导（画树状图防漏项）、隐函数求偏导；二元函数无条件极值（AC-B²判别法）与条件极值（拉格朗日乘数法）；二重积分计算（交换积分次序、极坐标计算）；格林公式。',
+                        trap: '二重积分极坐标转换时忘记乘以雅可比行列式 r（即 dxdy = r·drdθ）；交换积分次序时积分区域草图画错导致上下限写反。',
+                        order: '二重积分交换积分次序与极坐标计算是山东解答题的高频常客，必须专项突破20道以上大题！',
+                        quiz: {
+                            q: '【真题抽查】在极坐标系下，二重积分的面积微元 dxdy 应当替换为（ ）',
+                            options: ['A. drdθ', 'B. r·drdθ', 'C. r²·drdθ', 'D. sinθ·drdθ'],
+                            answer: 1,
+                            explain: '正确选项 B！极坐标变换下的面积元素为 dxdy = r·drdθ，考场上漏乘这个 r 是最可惜的失分点！'
+                        }
+                    },
+                    {
+                        id: 'math-5',
+                        shortTitle: '6. 无穷级数 (14分)',
+                        title: '模块六：无穷级数（高数Ⅰ特有）',
+                        weight: 14,
+                        badge: '约 14 分 • 技巧性强',
+                        points: '常数项级数敛散性判别（正项级数的比较、比值、根值判别法；交错级数的莱布尼茨判别法；绝对收敛与条件收敛）；幂级数的收敛半径、收敛区间与收敛域（端点敛散性必须单独代入验证！）；函数间接展开成幂级数。',
+                        trap: '求幂级数收敛域时，90%的粗心考生只算出了收敛区间 (-R, R)，忘记把 x = -R 和 x = R 单独代入原级数验证端点敛散性！',
+                        order: '牢记“先看通项极限是否为0，再判正项或交错”，求收敛域必须单独验证左右两个端点！',
+                        quiz: {
+                            q: '【真题抽查】若常数项级数 ∑uₙ 收敛，则下列结论必定正确的是（ ）',
+                            options: ['A. lim(n→∞) uₙ = 0', 'B. ∑|uₙ| 收敛', 'C. lim(n→∞) (uₙ₊₁/uₙ) < 1', 'D. ∑uₙ² 收敛'],
+                            answer: 0,
+                            explain: '正确选项 A！级数收敛的必要条件是通项的极限为 0（注意：逆命题不成立，通项极限为0级数不一定收敛，如调和级数）。'
+                        }
+                    }
+                ]
+            },
+            eng: {
+                name: '公共英语',
+                icon: '🔤',
+                chartTitle: '🔤 山东统考公共英语五大题型分值（总分100分）',
+                paperStructure: '<strong>山东统考特色结构（无听力、无单选）：</strong>选词填空(15分) + 传统阅读理解(40分) + 七选五阅读(10分) + 英汉互译(20分) + 短文写作(15分)，满分100分。',
+                macroStrategy: '山东英语改革后彻底取消了听力与语法单选题，阅读理解（含七选五）高达50分，翻译20分！得阅读与翻译者得天下，核心3500词+长难句拆解是提分王道。',
+                accentColor: '#0f766e',
+                barColors: ['#0f766e', '#0d9488', '#0284c7', '#4338ca', '#d97706'],
+                modules: [
+                    {
+                        id: 'eng-0',
+                        shortTitle: '1. 传统阅读理解 (40分)',
+                        title: '模块一：传统阅读理解（4篇文章共20题，每题2分）',
+                        weight: 40,
+                        badge: '40 分 • 半壁江山',
+                        points: '细节理解题（占60%以上，考察定位与同义替换）、主旨大意题（首尾段及各段首句中心词串联）、推理判断题（严禁过度推断，忠于原文逻辑）、词义猜测题（利用上下文转折/并列逻辑线索）。',
+                        trap: '看到选项里出现原文原词就直接选（往往是偷换主语或张冠李戴的干扰项）；主旨题选了只概括某一段的局部细节项。',
+                        order: '每天精读1篇真题阅读！做到“三步法”：先划题干关键词定位原文 -> 对比选项与原文的同义替换 -> 错题标注干扰项类型。',
+                        quiz: {
+                            q: '【技巧抽查】在山东专升本阅读理解主旨大意题中，哪个选项特征最可能是正确解？',
+                            options: ['A. 包含文章某个具体例子中的人名或数字', 'B. 涵盖文章首尾段反复出现的核心主题词', 'C. 语气极其绝对（包含 must, all, never）', 'D. 原文某一段中间句子一字不差的抄写'],
+                            answer: 1,
+                            explain: '正确选项 B！主旨题必须具有概括性，包含全文高频主题词；具体例子属于细节干扰，绝对词通常是错误选项。'
+                        }
+                    },
+                    {
+                        id: 'eng-1',
+                        shortTitle: '2. 英汉互译 (20分)',
+                        title: '模块二：英译汉（10分）与 汉译英（10分）',
+                        weight: 20,
+                        badge: '20 分 • 极易拉开差距',
+                        points: '英译汉（通常为一篇短文中的5个划线句子或段落翻译，考察定语从句、状语从句、被动语态及词义引申）；汉译英（5个单句翻译，考察核心固定搭配、时态语态、非谓语动词及倒装/强调句型）。',
+                        trap: '英译汉按英文语序死板直译导致汉语不通顺（如把定语从句硬塞在名词前）；汉译英出现“中式英语”拼凑单词、漏掉第三人称单数或时态错误。',
+                        order: '背熟山东高频翻译句型（如 It is + adj. + for sb. to do / not only...but also... / 越来越...），汉译英写完必查主谓一致和时态！',
+                        quiz: {
+                            q: '【真题抽查】汉译英：“直到昨晚我才收到他的来信。” 最地道准确的表达是（ ）',
+                            options: ['A. I didn’t receive his letter until last night.', 'B. I received his letter until last night.', 'C. Not until last night I received his letter.', 'D. Until last night I didn’t receive his letter.'],
+                            answer: 0,
+                            explain: '正确选项 A！“直到……才……”对应固定结构 not...until...，receive 是瞬间动词必须用否定形式；若用 Not until 置于句首则主句必须部分倒装（did I receive）。'
+                        }
+                    },
+                    {
+                        id: 'eng-2',
+                        shortTitle: '3. 选词填空 (15分)',
+                        title: '模块三：选词填空（10空，每空1.5分，15选10）',
+                        weight: 15,
+                        badge: '15 分 • 词性判断王道',
+                        points: '15个备选词通常包含名词、动词（原形/过去式/分词）、形容词、副词四大类。解题核心在于“先判断空格所缺词性，再缩小备选范围，最后结合语义搭配锁定答案”。',
+                        trap: '不分析句子成分和词性，直接把15个词逐个代入硬翻译，不仅耗时极长而且极易选错同根词（如 economy 与 economic）。',
+                        order: '备选词拿到手先标词性（n. / v. / adj. / adv.），把15选10瞬间降维成“3选1”或“2选1”，做题时间控制在10分钟以内！',
+                        quiz: {
+                            q: '【技巧抽查】在选词填空中，若空格位于“冠词 a/the + ______ + 名词”之间，该空格通常优先填入什么词性？',
+                            options: ['A. 副词 (adv.)', 'B. 形容词 (adj.)', 'C. 动词原形 (v.)', 'D. 介词 (prep.)'],
+                            answer: 1,
+                            explain: '正确选项 B！“冠词 + 形容词 + 名词”是英语最基础的黄金结构，快速判定词性可以直接排除掉备选框里超过70%的干扰词！'
+                        }
+                    },
+                    {
+                        id: 'eng-3',
+                        shortTitle: '4. 短文写作 (15分)',
+                        title: '模块四：短文与书信应用文写作（15分）',
+                        weight: 15,
+                        badge: '15 分 • 模板保底冲高分',
+                        points: '山东专升本写作常考“书信类应用文（建议信、邀请信、申请信、道歉信、感谢信）”或“观点对比类议论文”，字数要求100-120词左右。评分核心：格式正确、要点齐全、衔接词高级、无低级拼写语法错误。',
+                        trap: '书信格式漏写称呼或落款；字数严重不足（低于80词会直接扣档）；全文全是简单句（I think... I want...）且出现大量拼写低级错误。',
+                        order: '背熟3套万能三段式写作模板和15个高级替换词（如用 beneficial 替换 good，用 attach great importance to 替换 pay attention to），考前亲手默写5篇！',
+                        quiz: {
+                            q: '【写作抽查】在建议信开头段表达“我写信是为了就……提出一些实用建议”，最得体加分的句型是（ ）',
+                            options: ['A. I write to give you some ideas.', 'B. I am writing to offer some practical suggestions on...', 'C. You must listen to my advice about...', 'D. Here are my suggestions for you.'],
+                            answer: 1,
+                            explain: '正确选项 B！进行时态 I am writing 显得真诚自然，offer practical suggestions on... 属于典型的加分高级表达，避免使用命令语气的 must。'
+                        }
+                    },
+                    {
+                        id: 'eng-4',
+                        shortTitle: '5. 七选五阅读 (10分)',
+                        title: '模块五：阅读理解七选五（5题，每题2分）',
+                        weight: 10,
+                        badge: '10 分 • 逻辑衔接满分题',
+                        points: '考察上下文逻辑衔接能力。核心三大线索：1. 句式结构一致（如小标题排比）；2. 代词指代（this, that, they, such 必须指代前文出现过的名词）；3. 逻辑连接词（However转折、Therefore因果、In addition递进）。',
+                        trap: '只看空格前一句不看后一句，导致选出的句子无法引出下文；忽略复数代词 they/these 与前文单数名词的指代不一致。',
+                        order: '七选五是最容易拿10分满分的题型！先做小标题和段尾总结句，把最确定的选项划掉，再攻克段中衔接句。',
+                        quiz: {
+                            q: '【技巧抽查】七选五中，若空格后紧跟一句“However, this method also has some drawbacks.”，空格处最可能填入（ ）',
+                            options: ['A. 总结该方法所有缺点的句子', 'B. 介绍该方法优点或积极作用的句子', 'C. 提出完全无关新话题的句子', 'D. 列举具体负面案例的句子'],
+                            answer: 1,
+                            explain: '正确选项 B！后句出现强转折词 However 且提及“也有一些缺点（also has some drawbacks）”，说明前文空格处必然在肯定该方法的优点！'
+                        }
+                    }
+                ]
+            },
+            comp: {
+                name: '计算机文化基础',
+                icon: '💻',
+                chartTitle: '💻 山东计算机文化基础模块分值权重（100分）',
+                paperStructure: '<strong>山东统考题型特点（全客观/填空细节题）：</strong>单选题(50题×1分=50分) + 多选题(10题×2分=20分) + 判断题(10题×1分=10分) + 填空题(10题×2分=20分)，满分100分。',
+                macroStrategy: '山东计算机统考没有上机编程，全部是纸笔测试，但考得极其细致！Office三件套（Word/Excel/PPT）占近36分，多选题错选漏选均不得分，必须结合真机操作+题库死磕细节！',
+                accentColor: '#0284c7',
+                barColors: ['#0284c7', '#0369a1', '#0f766e', '#4338ca', '#d97706'],
+                modules: [
+                    {
+                        id: 'comp-0',
+                        shortTitle: '1. Office办公软件细节 (36分)',
+                        title: '模块一：Word / Excel / PowerPoint 深度操作细节',
+                        weight: 36,
+                        badge: '约 36 分 • 绝对核心大户',
+                        points: 'Word（样式与目录生成、邮件合并4大步骤、分节符与分页符区别、页眉页脚奇偶页不同）；Excel（绝对引用$A$1、高频函数 SUMIF/COUNTIF/VLOOKUP/IF/RANK、数据透视表、分类汇总前必须先排序！）；PPT（幻灯片母版、动画刷、排练计时、打包成CD）。',
+                        trap: 'Excel做“分类汇总”前忘记先对分类字段进行“排序”（多选题高频陷阱！）；混淆Word“分节符”与“分页符”的作用（同一文档设置不同页眉或纸张方向必须用分节符）。',
+                        order: '打开电脑上的Word/Excel/PPT，把每个选项卡下的按钮亲手点一遍！Excel函数参数顺序必须默写下来。',
+                        quiz: {
+                            q: '【真题抽查】在 Excel 中，若要对某字段进行“分类汇总”操作，在此之前必须先进行的操作是（ ）',
+                            options: ['A. 自动筛选', 'B. 高级筛选', 'C. 按该分类字段排序', 'D. 合并计算'],
+                            answer: 2,
+                            explain: '正确选项 C！这是山东专升本计算机每年必考的经典细节：Excel分类汇总前，必须先按分类字段进行“排序”，否则同类数据会被拆散汇总！'
+                        }
+                    },
+                    {
+                        id: 'comp-1',
+                        shortTitle: '2. 计算机基础与进制 (18分)',
+                        title: '模块二：计算机基础知识、数制转换与信息编码',
+                        weight: 18,
+                        badge: '约 18 分 • 必拿计算分',
+                        points: '计算机发展史（四代电子元件演变）、冯·诺依曼体系结构（五大部件与存储程序原理）；二/八/十/十六进制互相转换（含小数部分）；原码、反码、补码（负数的补码求法）；ASCII码大小比较（空格32 < 数字48 < 大写字母65 < 小写字母97）；汉字机内码 = 国标码 + 8080H。',
+                        trap: '计算汉字机内码时十进制与十六进制混淆（国标码区位码先转十六进制加2020H得国标码，再加8080H得机内码）；存储单位换算中字节(B)与位(bit)的8倍关系算反。',
+                        order: '进制转换和编码计算是送分题，必须保证100%正确率，考前练熟20道进制与字库点阵存储空间计算题！',
+                        quiz: {
+                            q: '【真题抽查】存储一个 24×24 点阵的汉字字形码，需要的字节数（Byte）为（ ）',
+                            options: ['A. 24 B', 'B. 48 B', 'C. 72 B', 'D. 576 B'],
+                            answer: 2,
+                            explain: '正确选项 C！点阵字形码占用字节数 = (点阵行数 × 点阵列数) / 8 = (24 × 24) / 8 = 72 字节（Byte）。'
+                        }
+                    },
+                    {
+                        id: 'comp-2',
+                        shortTitle: '3. 计算机网络与安全 (18分)',
+                        title: '模块三：计算机网络体系、IP地址与Internet应用',
+                        weight: 18,
+                        badge: '约 18 分 • 概念密集区',
+                        points: 'OSI七层模型与TCP/IP四层模型对应关系及各层设备（物理层集线器/中继器、数据链路层交换机/网桥、网络层路由器）；IPv4分类（A/B/C类默认子网掩码及私有IP地址段）与IPv6（128位）；常用协议与端口号（HTTP 80、HTTPS 443、FTP 20/21、SMTP 25、POP3 110、DNS 53）；防火墙与数字签名。',
+                        trap: '把交换机（工作在数据链路层，隔离冲突域）与路由器（工作在网络层，隔离广播域）的层次混淆；记错邮件发送(SMTP)与接收(POP3/IMAP)协议。',
+                        order: '画一张“OSI七层-设备-协议”对照表贴在桌前，每天花5分钟看一眼，考试遇到网络题直接秒杀！',
+                        quiz: {
+                            q: '【真题抽查】下列网络互联设备中，工作在 OSI 参考模型“网络层”并能够隔离广播域的是（ ）',
+                            options: ['A. 集线器 (Hub)', 'B. 中继器 (Repeater)', 'C. 交换机 (Switch)', 'D. 路由器 (Router)'],
+                            answer: 3,
+                            explain: '正确选项 D！路由器工作在网络层，依据IP地址转发数据包，能够有效隔离广播域；交换机工作在数据链路层，只能隔离冲突域。'
+                        }
+                    },
+                    {
+                        id: 'comp-3',
+                        shortTitle: '4. 操作系统与Win应用 (14分)',
+                        title: '模块四：操作系统原理与 Windows 常用操作',
+                        weight: 14,
+                        badge: '约 14 分 • 易考多选题',
+                        points: '操作系统的五大管理功能（处理机/进程管理、存储管理、设备管理、文件管理、作业管理）；进程与程序的区别（动态性、并发性）、死锁的四个必要条件；Windows文件命名规则（不能包含 \ / : * ? " < > | 共9个字符）、常用快捷键（Win+D、Win+E、Alt+Tab、Shift+Delete彻底删除）、剪贴板特性。',
+                        trap: '多选题考察Windows合法文件名时，漏掉英文半角冒号“:”或竖线“|”；拖动文件复制/移动时同盘符与不同盘符的默认行为记反（同盘符默认移动，跨盘符默认复制）。',
+                        order: '记死Windows文件命名禁用的9个特殊符号，以及同盘符/跨盘符拖动文件规律，多选题一分不丢！',
+                        quiz: {
+                            q: '【真题抽查】在 Windows 资源管理器中，用鼠标左键将同一个磁盘分区内的文件拖动到另一个文件夹中，默认执行的操作是（ ）',
+                            options: ['A. 复制', 'B. 移动', 'C. 创建快捷方式', 'D. 删除'],
+                            answer: 1,
+                            explain: '正确选项 B！记住口诀：“同盘移动，异盘复制”。在同一磁盘分区内直接拖动默认是“移动”；跨不同磁盘分区拖动默认是“复制”。'
+                        }
+                    },
+                    {
+                        id: 'comp-4',
+                        shortTitle: '5. 数据库、多媒体与新技术 (14分)',
+                        title: '模块五：关系数据库、多媒体技术与新一代信息技术',
+                        weight: 14,
+                        badge: '约 14 分 • 时代热点必考',
+                        points: '数据库系统三级模式两级映像（逻辑独立性与物理独立性）、E-R图（矩形实体、椭圆属性、菱形联系）、关系运算（选择、投影、连接）与SQL基础（SELECT...FROM...WHERE）；多媒体数据压缩（无损压缩与有损压缩，如JPEG/MP3是有损，BMP未压缩）；新一代信息技术（人工智能三大流派/机器学习、大数据4V特征、云计算IaaS/PaaS/SaaS、物联网三层架构、区块链特征）。',
+                        trap: '关系运算中混淆“选择（筛选行/元组）”与“投影（筛选列/属性）”；云计算三层服务模式（基础设施IaaS、平台PaaS、软件SaaS）英文缩写对应错误。',
+                        order: '大数据4V特征（大量Volume、高速Velocity、多样Variety、低价值密度Value）和云计算三层架构是近年填空题高频考点，务必一字不差背熟！',
+                        quiz: {
+                            q: '【真题抽查】在关系数据库的基本操作中，从关系表中抽取满足指定条件的若干行（元组）的操作称为（ ）',
+                            options: ['A. 投影 (Projection)', 'B. 选择 (Selection)', 'C. 连接 (Join)', 'D. 笛卡尔积'],
+                            answer: 1,
+                            explain: '正确选项 B！行（元组）对应“选择”，列（属性）对应“投影”，这两个基本概念在单选和填空题中出现频率极高！'
+                        }
+                    }
+                ]
+            },
+            chn: {
+                name: '大学语文',
+                icon: '📜',
+                chartTitle: '📜 山东统考大学语文五大板块分值（总分100分）',
+                paperStructure: '<strong>山东统考试卷结构：</strong>单选(10分) + 多选(10分) + 填空(10分) + 文言文阅读(12分) + 现代文阅读(18分) + 应用文写作(10分) + 大作文(30分)，满分100分。',
+                macroStrategy: '大学语文千万别只背文学常识！客观题与文言文基础只占42分，现代文阅读+应用文+议论文大作文高达58分！用理科思维套用答题模板和公文格式，轻松稳拿70+！',
+                accentColor: '#d97706',
+                barColors: ['#d97706', '#b45309', '#0f766e', '#0284c7', '#4338ca'],
+                modules: [
+                    {
+                        id: 'chn-0',
+                        shortTitle: '1. 议论文大作文 (30分)',
+                        title: '模块一：材料议论文大作文（30分，不少于800字）',
+                        weight: 30,
+                        badge: '30 分 • 语文最大单项',
+                        points: '山东专升本大作文以“新材料议论文”为主（如青年担当、工匠精神、守正创新、科技与人文等）。高分标准：精准审题立意（紧扣材料核心关键词）、拟出亮眼标题、采用“五段三分式”结构（引论亮观点 -> 三个分论点+古今人物事例+分析 -> 结论升华）。',
+                        trap: '脱离材料自说自话导致偏题（直接降入15分以下三类文）；字数不够800字（每少50字扣1分，未写完直接扣5-10分）；全文只堆砌例子不分析说理。',
+                        order: '考前必须亲手打磨并背熟5组万能人物素材（如袁隆平、南仁东、敦煌女儿樊锦诗、苏轼等）及通用分析句式，考场上50分钟内稳稳写出850字！',
+                        quiz: {
+                            q: '【写作抽查】在写材料议论文时，为了防止阅卷老师认为你“偏题跑题”，最保险的做法是（ ）',
+                            options: ['A. 开头第一段直接引用或概括原材料，并亮出包含材料核心词的中心论点', 'B. 开头先写一段华丽的排比句，全篇只字不提原材料内容', 'C. 写成记叙文编一个感人的虚构故事', 'D. 三个分论点全部围绕完全不同的三个话题展开'],
+                            answer: 0,
+                            explain: '正确选项 A！专升本大作文阅卷速度极快，“开头引材料+亮明中心论点+每段首句分论点点题”是确保稳拿22-25分一类文的黄金法则！'
+                        }
+                    },
+                    {
+                        id: 'chn-1',
+                        shortTitle: '2. 文学常识与默写 (20分)',
+                        title: '模块二：古今中外文学常识与名句默写（客观题+填空）',
+                        weight: 20,
+                        badge: '20 分 • 记忆性送分题',
+                        points: '先秦诸子散文（《论语》《孟子》《庄子》《韩非子》主张与代表作）、史传文学（《左传》《战国策》《史记》体例）、唐宋八大家、建安风骨、元曲四大家、明清四大奇书与四大名著；中国现当代作家作品（鲁迅《呐喊》《彷徨》《朝花夕拾》篇目区分、郭沫若、巴金、老舍、曹禺）；考纲规定篇目名句默写。',
+                        trap: '名句默写出现错别字（如“天生我材必有用”的“材”写成“才”，“长风破浪会有时”的“长”写成“乘”），一字写错整空0分！混淆鲁迅小说集与散文集篇目。',
+                        order: '每天早读或睡前花15分钟背诵文学常识口诀，考纲规定的重点篇目名句必须一字不差默写三遍！',
+                        quiz: {
+                            q: '【真题抽查】下列鲁迅先生的作品中，不属于小说集《呐喊》的是（ ）',
+                            options: ['A. 《狂人日记》', 'B. 《孔乙己》', 'C. 《藤野先生》', 'D. 《阿Q正传》'],
+                            answer: 2,
+                            explain: '正确选项 C！《藤野先生》选自鲁迅的回忆性散文集《朝花夕拾》（原名《旧事重提》），而《狂人日记》《孔乙己》《阿Q正传》《药》《故乡》均出自小说集《呐喊》！'
+                        }
+                    },
+                    {
+                        id: 'chn-2',
+                        shortTitle: '3. 现代文阅读理解 (18分)',
+                        title: '模块三：现代文阅读理解与鉴赏（散文/议论文/小说）',
+                        weight: 18,
+                        badge: '18 分 • 套用公式得分',
+                        points: '修辞手法赏析（比喻、拟人、排比、对比、象征的作用）、表现手法（托物言志、借景抒情、欲扬先抑、虚实结合）、句段作用（开头总领/设置悬念、中间承上启下、结尾点明主旨/升华情感）、词句深层含义理解（表层义+深层情感主旨义）。',
+                        trap: '答题只写空洞套话（如只写“表达了作者对大自然的热爱”），没有结合文章具体内容分点作答（①②③），导致每题只拿一半分数。',
+                        order: '牢记“手法 + 文本分析 + 情感主旨”三步答题公式，分条标号书写，字迹工整，现代文轻松拿14分以上！',
+                        quiz: {
+                            q: '【技巧抽查】现代文阅读中，某段位于文章中间，既总结了上文内容又引出下文新话题，其结构作用应规范表述为（ ）',
+                            options: ['A. 开门见山，点明主旨', 'B. 承上启下（过渡作用）', 'C. 卒章显志，升华情感', 'D. 设置悬念，吸引读者'],
+                            answer: 1,
+                            explain: '正确选项 B！位于文章中间段落的黄金结构作用就是“承上启下（过渡）”，答题时必须具体写出“承接了上文的……，引出了下文的……”。'
+                        }
+                    },
+                    {
+                        id: 'chn-3',
+                        shortTitle: '4. 文言文阅读与翻译 (16分)',
+                        title: '模块四：文言文精读、重点实词虚词及句子翻译',
+                        weight: 16,
+                        badge: '16 分 • 考纲篇目为核心',
+                        points: '考纲核心篇目（如《季氏将伐颛臾》《郑伯克段于鄢》《谏逐客书》《前赤壁赋》《张中丞传后叙》《五代史伶官传序》等）；常见一词多义、词类活用（使动用法、意动用法、名词作状语）、特殊句式（判断句、被动句、宾语前置句）；直译为主（留、替、调、补、删）。',
+                        trap: '文言文翻译漏掉关键得分实词或特殊句式特征（如宾语前置未调整语序）；把古代双音节词（如“妻子”“交通”“无论”）按现代汉语意思误译。',
+                        order: '把山东考纲重点篇目的课下注释逐字逐句过一遍，重点标记使动用法、意动用法和古今异义词！',
+                        quiz: {
+                            q: '【真题抽查】《前赤壁赋》中“舞幽壑之潜蛟，泣孤舟之嫠妇”的“舞”和“泣”属于哪种词类活用？',
+                            options: ['A. 名词作动词', 'B. 动词的使动用法', 'C. 形容词的意动用法', 'D. 名词作状语'],
+                            answer: 1,
+                            explain: '正确选项 B！“舞”和“泣”在此处均为动词的使动用法，意思是“使深渊里的潜蛟起舞，使孤舟上的寡妇哭泣”，这是山东文言文高频考点！'
+                        }
+                    },
+                    {
+                        id: 'chn-4',
+                        shortTitle: '5. 应用文写作与格式 (16分)',
+                        title: '模块五：12种法定公文与事务应用文写作（10分写作+6分客观题）',
+                        weight: 16,
+                        badge: '16 分 • 格式决定成败',
+                        points: '法定公文（通知、通报、请示、批复、函、纪要的适用范围与行文方向）；事务应用文（启事、声明、倡议书、计划、总结、调查报告、感谢信、求职信）；格式规范（标题、主送机关顶格冒号、正文缘由+事项+结语、落款署名与成文日期右对齐）。',
+                        trap: '混淆“请示”（事前向上级请求批准，必须一文一事）与“报告”（事后汇报，不能夹带请示事项）；平行机关之间误用“请示”而不用“函”；漏写落款或日期写成阿拉伯数字不规范。',
+                        order: '应用文重格式胜过重文采！把12种常用文种的标题写法、专用开头结尾套话背熟，这部分16分至少拿13分！',
+                        quiz: {
+                            q: '【真题抽查】某职业技术学院拟向省教育厅请求批准增设人工智能本科专业，应当选用的公文文种是（ ）',
+                            options: ['A. 报告', 'B. 函', 'C. 请示', 'D. 通知'],
+                            answer: 2,
+                            explain: '正确选项 C！向上级机关（省教育厅）请求指示或批准事项，必须使用上行文“请示”，且必须严格遵循“一文一事”原则！'
+                        }
+                    }
+                ]
+            }
+        };
+
+        let currentSubjectKey = 'math';
+        let currentModuleIndex = 0;
+        let subjectChartInstance = null;
+        const masteredModules = new Set();
+
+        function updateMasteryProgress() {
+            let totalModules = 0;
+            Object.values(subjectsDatabase).forEach(s => { totalModules += s.modules.length; });
+            const doneCount = masteredModules.size;
+            const pct = Math.round((doneCount / totalModules) * 100);
+            document.getElementById('overall-mastery-text').textContent = `${doneCount} / ${totalModules} 模块已通关`;
+            document.getElementById('overall-mastery-bar').style.width = `${pct}%`;
+        }
+
+        function renderSubjectChart(subData) {
+            const ctx = document.getElementById('dynamicSubjectChart').getContext('2d');
+            if (subjectChartInstance) {
+                subjectChartInstance.destroy();
+            }
+            if (typeof Chart === 'undefined') return;
+
+            const labels = subData.modules.map(m => wrapLabel(m.shortTitle));
+            const weights = subData.modules.map(m => m.weight);
+
+            subjectChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '考纲分值权重 (分)',
+                        data: weights,
+                        backgroundColor: subData.barColors,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: commonTooltipConfig.callbacks.title,
+                                label: function(ctx) {
+                                    return ` 考纲分值占比：约 ${ctx.parsed.x} 分`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { beginAtZero: true, max: 45, grid: { color: '#e7e5e4' } },
+                        y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+                    }
+                }
+            });
+        }
+
+        function renderModuleDetail(subKey, modIdx) {
+            currentSubjectKey = subKey;
+            currentModuleIndex = modIdx;
+            const subData = subjectsDatabase[subKey];
+            const mod = subData.modules[modIdx];
+
+            document.querySelectorAll('.mod-pill-btn').forEach((btn, idx) => {
+                if (idx === modIdx) {
+                    btn.className = 'mod-pill-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'mod-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition';
+                }
+            });
+
+            document.getElementById('mod-detail-title').textContent = mod.title;
+            document.getElementById('mod-detail-badge').textContent = mod.badge;
+            document.getElementById('mod-detail-points').textContent = mod.points;
+            document.getElementById('mod-detail-trap').textContent = mod.trap;
+            document.getElementById('mod-detail-order').textContent = mod.order;
+
+            const isMastered = masteredModules.has(mod.id);
+            const mBtn = document.getElementById('toggle-mastery-btn');
+            const mIcon = document.getElementById('mastery-icon');
+            const mLabel = document.getElementById('mastery-btn-label');
+            if (isMastered) {
+                mBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 bg-teal-700 text-white border-teal-700';
+                mIcon.textContent = '✅';
+                mLabel.textContent = '已吃透该考点';
+            } else {
+                mBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 bg-white text-slate-700 border-stone-300 hover:bg-teal-50 hover:border-teal-500';
+                mIcon.textContent = '⬜';
+                mLabel.textContent = '标记为“已吃透”';
+            }
+
+            document.getElementById('quiz-question').textContent = mod.quiz.q;
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.classList.add('hidden');
+            feedbackEl.innerHTML = '';
+
+            const optContainer = document.getElementById('quiz-options');
+            optContainer.innerHTML = '';
+            mod.quiz.options.forEach((optText, oIdx) => {
+                const oBtn = document.createElement('button');
+                oBtn.className = 'quiz-opt-btn text-left px-3 py-2 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-stone-100 border border-slate-700 transition';
+                oBtn.textContent = optText;
+                oBtn.addEventListener('click', () => {
+                    document.querySelectorAll('.quiz-opt-btn').forEach((b, bIdx) => {
+                        if (bIdx === mod.quiz.answer) {
+                            b.className = 'quiz-opt-btn text-left px-3 py-2 rounded-lg text-xs font-bold bg-teal-700 text-white border border-teal-400';
+                        } else if (bIdx === oIdx) {
+                            b.className = 'quiz-opt-btn text-left px-3 py-2 rounded-lg text-xs font-bold bg-rose-700 text-white border border-rose-400';
+                        } else {
+                            b.className = 'quiz-opt-btn text-left px-3 py-2 rounded-lg text-xs font-medium bg-slate-800/60 text-slate-400 border border-slate-800';
+                        }
+                    });
+                    feedbackEl.classList.remove('hidden');
+                    if (oIdx === mod.quiz.answer) {
+                        feedbackEl.className = 'p-2.5 rounded-lg text-xs leading-relaxed bg-teal-950/90 border border-teal-500/40 text-teal-200';
+                        feedbackEl.innerHTML = `<strong>🎯 回答正确！</strong> ${mod.quiz.explain}`;
+                    } else {
+                        feedbackEl.className = 'p-2.5 rounded-lg text-xs leading-relaxed bg-rose-950/90 border border-rose-500/40 text-rose-200';
+                        feedbackEl.innerHTML = `<strong>❌ 老师纠错：</strong> ${mod.quiz.explain}`;
+                    }
+                });
+                optContainer.appendChild(oBtn);
+            });
+        }
+
+        function switchSubject(subKey) {
+            const subData = subjectsDatabase[subKey];
+            document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+                const key = btn.getAttribute('data-sub');
+                if (key === subKey) {
+                    btn.className = 'sub-tab-btn p-3.5 rounded-xl border-2 text-left transition-all bg-indigo-700 text-white border-indigo-700 shadow-md';
+                    const subText = btn.querySelector('div:last-child');
+                    if (subText) subText.className = 'text-xs opacity-85 mt-0.5';
+                } else {
+                    btn.className = 'sub-tab-btn p-3.5 rounded-xl border-2 text-left transition-all bg-stone-50 text-slate-800 border-stone-200 hover:border-indigo-400';
+                    const subText = btn.querySelector('div:last-child');
+                    if (subText) subText.className = 'text-xs text-slate-500 mt-0.5';
+                }
+            });
+
+            document.getElementById('sub-chart-title').textContent = subData.chartTitle;
+            document.getElementById('sub-paper-structure').innerHTML = subData.paperStructure;
+            document.getElementById('sub-macro-text').textContent = subData.macroStrategy;
+
+            renderSubjectChart(subData);
+
+            const pillContainer = document.getElementById('module-pill-container');
+            pillContainer.innerHTML = '';
+            subData.modules.forEach((mod, idx) => {
+                const pBtn = document.createElement('button');
+                pBtn.className = 'mod-pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200 transition';
+                const checkPrefix = masteredModules.has(mod.id) ? '✅ ' : '';
+                pBtn.textContent = checkPrefix + mod.shortTitle;
+                pBtn.addEventListener('click', () => renderModuleDetail(subKey, idx));
+                pillContainer.appendChild(pBtn);
+            });
+
+            renderModuleDetail(subKey, 0);
+        }
+
+        document.getElementById('toggle-mastery-btn').addEventListener('click', () => {
+            const mod = subjectsDatabase[currentSubjectKey].modules[currentModuleIndex];
+            if (masteredModules.has(mod.id)) {
+                masteredModules.delete(mod.id);
+            } else {
+                masteredModules.add(mod.id);
+            }
+            updateMasteryProgress();
+            const pills = document.querySelectorAll('.mod-pill-btn');
+            if (pills[currentModuleIndex]) {
+                const checkPrefix = masteredModules.has(mod.id) ? '✅ ' : '';
+                pills[currentModuleIndex].textContent = checkPrefix + mod.shortTitle;
+            }
+            renderModuleDetail(currentSubjectKey, currentModuleIndex);
+        });
+
+        document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                switchSubject(btn.getAttribute('data-sub'));
+            });
+        });
+
+        function initStaticCharts() {
             if (typeof Chart === 'undefined') {
                 document.querySelectorAll('.chart-container').forEach(el => {
                     el.innerHTML = '<div style="padding:16px;background:#fff;border:1px dashed #cbd5e1;border-radius:8px;font-size:12px;color:#475569;text-align:center;">图表组件加载受限，请下载本HTML文件后使用手机或电脑浏览器（Chrome/Edge/Safari）直接打开即可查看完整动态图表。</div>';
@@ -613,7 +1460,11 @@
             });
         }
 
-        window.addEventListener('DOMContentLoaded', initCharts);
+        window.addEventListener('DOMContentLoaded', () => {
+            initStaticCharts();
+            switchSubject('math');
+            updateMasteryProgress();
+        });
 
         const sliders = ['math', 'eng', 'comp', 'chn'];
         function updateSimulator() {
@@ -633,19 +1484,19 @@
             if (total >= 305) {
                 badge.textContent = '冲刺顶尖公办';
                 badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800';
-                advice.textContent = `总分 ${total} 分属于省内第一梯队！可重点冲击齐鲁工业大学、山东建筑大学、鲁东大学等省内强势公办院校的AI/计算机相关专业。`;
+                advice.textContent = `【老师诊断】总分 ${total} 分属于省内第一梯队！可重点冲击齐鲁工业大学、山东建筑大学、鲁东大学等省内强势公办院校的AI/计算机相关专业。`;
             } else if (total >= 288) {
                 badge.textContent = '稳妥保公办';
                 badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800';
-                advice.textContent = `总分 ${total} 分已越过公办安全线！只要志愿填报遵循“冲稳保”梯度并服从专业调剂，公办本科录取把握极大。${scores.math < 70 ? '提示：高数Ⅰ偏低，仍有提分空间。' : '高数Ⅰ发挥稳健，继续保持！'}`;
+                advice.textContent = `【老师诊断】总分 ${total} 分已越过公办安全线！只要志愿填报遵循“冲稳保”梯度并服从调剂，公办录取把握极大。${scores.math < 70 ? '警告：高数Ⅰ偏低，必须按第二步的考点把高数拔高到75+！' : '四科配置均衡，继续保持！'}`;
             } else if (total >= 268) {
                 badge.textContent = '公办边缘博弈';
                 badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
-                advice.textContent = `总分 ${total} 分处于公办录取边缘线，受当年报考热度波动影响大，存在滑档至民办的风险。建议优先将高数Ⅰ和计算机基础再拔高15-20分。`;
+                advice.textContent = `【老师警告】总分 ${total} 分处于公办录取边缘线，极易滑档至高学费民办！你必须立即对照第二步的四科考点作战舱，把薄弱科目再拔高15-20分。`;
             } else {
                 badge.textContent = '民办本科区间';
                 badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
-                advice.textContent = `总分 ${total} 分大概率只能录取民办本科（年学费约2.4万元）。距离公办尚有约 ${290 - total} 分差距，需立即排查高数Ⅰ与计算机基础的薄弱章节。`;
+                advice.textContent = `【老师严厉提醒】总分 ${total} 分只能去民办本科（年学费2.4万+）！距离公办尚差约 ${290 - total} 分，立刻对照第四步的作息表执行，逐个攻克四科核心模块！`;
             }
         }
         sliders.forEach(sub => {
@@ -655,29 +1506,29 @@
         const phaseData = [
             {
                 title: '阶段一：大一至大二下学期（资格锁定与底层铺垫）',
-                goal: '核心目标：稳拿“校荐生”资格 + 攻克英语四级 + 掌握Python/C语言基础',
+                goal: '核心目标：稳拿“校荐生”资格 + 攻克英语四级 + 掌握高数上册基础',
                 hours: '日均投入：2-3 小时',
                 tasks: [
-                    '期末考试不挂科，积极参与院级活动，确保综测排名前60%（校荐生死线）。',
+                    '期末考试绝不挂科，积极参与院级活动，确保综测排名前60%（校荐生死线）。',
                     '背诵专升本核心3500词，争取大二下通过大学英语四级（降维打击专升本英语）。',
-                    '提前预习《高等数学》上册（函数、极限、导数），消除畏难情绪。',
+                    '提前学完《高等数学》上册（极限、导数、不定积分），建立计算手感。',
                     '认真学习专科阶段的《Python程序设计》与《数据结构》基础。'
                 ],
                 pitfalls: [
-                    '忽视专科期末成绩，导致沦为“自荐生”，被迫参加公办院校高难度专业加试。',
+                    '忽视专科期末成绩，沦为“自荐生”后被迫参加公办院校高难度专业加试。',
                     '大一过早陷入低效死记硬背语文/计算机，却把最耗时的数学拖到大三。',
                     '沉迷刷网课不动手做题，高数Ⅰ看懂视频不等于考场能算对。'
                 ]
             },
             {
                 title: '阶段二：大二暑假 7月-8月（高数Ⅰ与英语黄金攻坚期）',
-                goal: '核心目标：完成高数Ⅰ一轮全考点覆盖 + 英语长难句与阅读突破',
+                goal: '核心目标：完成高数Ⅰ六大模块一轮全覆盖 + 英语长难句与阅读突破',
                 hours: '日均投入：6-8 小时',
                 tasks: [
-                    '系统梳理高数Ⅰ全部章节（微积分、微分方程、无穷级数、向量代数），建立错题本。',
+                    '系统梳理高数Ⅰ全部章节（一元微积分、微分方程、空间几何、多元微积分、无穷级数），建立错题本。',
                     '每日坚持精读1-2篇专升本英语阅读理解，积累高频固定搭配与句型。',
-                    '启动计算机文化基础一轮学习，熟悉Windows操作、Office高级应用及网络基础。',
-                    '制定严格的暑期作息表，脱离手机干扰，适应高强度专注状态。'
+                    '启动计算机文化基础一轮学习，上机实操Office高级应用及网络基础。',
+                    '严格执行作息表，脱离手机干扰，适应高强度专注状态。'
                 ],
                 pitfalls: [
                     '暑假完全放松躺平，导致大三开学后四科同时推进时间严重不足。',
@@ -741,6 +1592,30 @@
                 pitfallsEl.innerHTML = data.pitfalls.map(p => `<li>${p}</li>`).join('');
             });
         });
+
+        const habitCbs = document.querySelectorAll('.habit-cb');
+        function updateHabits() {
+            let count = 0;
+            habitCbs.forEach(cb => { if (cb.checked) count++; });
+            const badge = document.getElementById('habit-score-badge');
+            const box = document.getElementById('mentor-feedback-box');
+            badge.textContent = `已完成 ${count} / 8 项`;
+
+            if (count === 8) {
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800';
+                box.innerHTML = '<strong>🏆 指导老师满分表扬：</strong>8项全满！这就是标准“公办上岸学霸”的一天。保持这种恐怖的自律和节奏，省内公办本科的大门一定为你敞开，今晚安心睡个好觉！';
+            } else if (count >= 6) {
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800';
+                box.innerHTML = `<strong>👍 指导老师合格评价：</strong>完成了 ${count} 项，达到了及格线。检查一下没勾选的那 ${8 - count} 项是不是“手机隔离”或“错题复盘”，明天务必补齐短板！`;
+            } else if (count >= 3) {
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+                box.innerHTML = `<strong>⚠️ 指导老师黄牌警告：</strong>今天只完成了 ${count} 项，这个执行力度去考公办非常危险！问问自己是不是又刷手机浪费时间了？明天必须把高数手算和错题复盘死死守住！`;
+            } else {
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+                box.innerHTML = `<strong>🚨 指导老师严厉批评：</strong>仅完成 ${count} 项！如果每天都是这种状态，明年只能去交每年两万多学费的民办本科。立刻放下手机，哪怕现在先背30个英语单词、算5道高数题再睡觉！`;
+            }
+        }
+        habitCbs.forEach(cb => cb.addEventListener('change', updateHabits));
 
         document.querySelectorAll('.track-btn').forEach(btn => {
             btn.addEventListener('click', () => {
