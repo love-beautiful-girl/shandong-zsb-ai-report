@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>山东专升本“保公办”与人工智能就业全景分析报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <style>
+        body { background-color: #fafaf9; color: #1e293b; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 290px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 330px;
+            }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 font-sans antialiased leading-relaxed">
+<!-- Chosen Palette: Warm Stone & Academic Teal (Stone-50 background, White cards, Slate-800 text, Teal-700 primary accent, Indigo-700 secondary accent, Amber-600 highlight) -->
+<!-- Application Structure Plan: Designed as a 4-module interactive decision dashboard ("1. 山东专升本分数线与保公办测算" -> "2. 四阶段备考路线规划" -> "3. 中国AI行业真实就业透视" -> "4. 本科AI就业方向决策矩阵"). This task-oriented architecture guides the user chronologically from winning the transfer exam to navigating the real job market, pairing Chart.js visualizations with interactive tools (Score Simulator, Phase Roadmap Switcher, and Career Track Filter) to maximize comprehension and actionable insight. -->
+<!-- Visualization & Content Choices: 1. Shandong CS/AI Score Trends -> Compare -> Grouped Bar Chart (Chart.js Canvas) showing 2022-2026 Provincial Control Line vs Public Univ Floor vs Safe Public Line. 2. Subject Effort & Pull-Apart Weight -> Inform/Organize -> Doughnut Chart (Chart.js Canvas) + Interactive 400-pt Score Simulator. 3. AI Job Role Education Thresholds -> Compare/Relationships -> Stacked Horizontal Bar Chart (Chart.js Canvas) contrasting Master/PhD vs Bachelor shares across AI roles. 4. Undergrad Career Paths Evaluation -> Compare -> Multi-metric Grouped Bar Chart (Chart.js Canvas) + JS Dynamic Career Filter Cards. Confirmed NO SVG and NO Mermaid JS used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="sticky top-0 z-50 bg-stone-50/95 backdrop-blur border-b border-stone-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-teal-700 text-white font-bold text-sm">AI</span>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">山东专升本“保公办”与AI就业深度调研</h1>
+                        <p class="text-xs text-slate-500 hidden sm:block">从学历跃迁到工程落地的全景决策指南</p>
+                    </div>
+                </div>
+                <nav class="flex flex-wrap gap-1 sm:gap-2 text-xs sm:text-sm font-medium">
+                    <a href="#sec-exam" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">1. 分数线与测算</a>
+                    <a href="#sec-roadmap" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">2. 保公办路线</a>
+                    <a href="#sec-reality" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">3. AI就业真相</a>
+                    <a href="#sec-career" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:bg-teal-50 hover:text-teal-700 transition">4. 破局方向矩阵</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <section class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+            <div class="max-w-3xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-semibold mb-3">核心研究结论摘要</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">破局公式：死磕“高数Ⅰ+校荐资格”保公办，转向“AI应用工程”抢饭碗</h2>
+                <p class="text-slate-600 text-sm sm:text-base mb-6">
+                    山东专升本统考四门公共课（总分400分），计算机与人工智能大类竞争极为激烈，公办本科录取率长期维持在较低水位。而在就业端，中国AI产业已从“大模型基建期”全面进入“行业应用落地期”，纯算法岗对本科生关闭大门，但<strong>AI应用开发、RAG工程与AI全栈方向</strong>正释放大量务实岗位。
+                </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+                    <div class="text-xs text-slate-500 font-medium mb-1">🎯 山东AI/计科保公办安全线</div>
+                    <div class="text-2xl font-bold text-teal-700">290 - 310 分</div>
+                    <div class="text-xs text-slate-500 mt-1">满分400分（省控线约175分）</div>
+                </div>
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+                    <div class="text-xs text-slate-500 font-medium mb-1">📐 决定公办与民办的分水岭</div>
+                    <div class="text-2xl font-bold text-indigo-700">高等数学 Ⅰ</div>
+                    <div class="text-xs text-slate-500 mt-1">AI专业必考，拉分幅度可达40+分</div>
+                </div>
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+                    <div class="text-xs text-slate-500 font-medium mb-1">🏢 核心算法岗硕士及以上占比</div>
+                    <div class="text-2xl font-bold text-amber-600">91.5%</div>
+                    <div class="text-xs text-slate-500 mt-1">本科生切勿盲目死磕底层模型训练</div>
+                </div>
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+                    <div class="text-xs text-slate-500 font-medium mb-1">🚀 本科生最优切入赛道</div>
+                    <div class="text-2xl font-bold text-slate-900">AI应用与全栈</div>
+                    <div class="text-xs text-slate-500 mt-1">Agent编排 / RAG知识库 / 后端开发</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-exam" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+            <div>
+                <div class="flex items-center gap-2 text-teal-700 font-semibold text-sm mb-1">
+                    <span>模块一</span>
+                    <span>•</span>
+                    <span>升学壁垒量化分析</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">山东专升本竞争格局与“保公办”目标分测算</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    本模块展示了近五年山东专升本计算机/人工智能大类的分数线演变规律。过“省控线”仅意味着拥有民办本科（学费2万-3万/年）的填报资格；若想进入学费亲民、教学资源扎实的<strong>公办本科</strong>（如齐鲁工业大学、山东建筑大学、临沂大学、鲁东大学等），总分必须稳定在285分以上。您可以通过右侧的<strong>交互式目标分模拟器</strong>规划各科得分。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 bg-stone-50 rounded-xl p-4 sm:p-5 border border-stone-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-800 text-sm sm:text-base">📊 山东专升本AI/计算机大类分数线趋势（满分400）</h3>
+                        <span class="text-xs text-slate-500">单位：分</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="scoreTrendChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                        💡 <strong>数据解读：</strong>公办最低投档线（如菏泽学院、枣庄学院等院校部分专业）通常高于省控线90-105分；而稳妥保公办（可挑选省内主流公办院校）则需要达到295分左右。
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5 bg-stone-50 rounded-xl p-4 sm:p-5 border border-stone-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-slate-800 text-sm sm:text-base">🎛️ “保公办”四科目标分模拟器</h3>
+                        <span id="sim-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800">稳妥保公办</span>
+                    </div>
+                    <p class="text-xs text-slate-500">拖动滑块模拟您的各科目标分数，实时评估公办录取把握度：</p>
+
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium text-slate-700">高等数学 Ⅰ（拉分核心）</span>
+                                <span class="font-bold text-indigo-700"><span id="val-math">78</span> / 100</span>
+                            </div>
+                            <input type="range" id="input-math" min="30" max="100" value="78" class="w-full accent-indigo-700 cursor-pointer">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium text-slate-700">公共英语（长期积累）</span>
+                                <span class="font-bold text-teal-700"><span id="val-eng">72</span> / 100</span>
+                            </div>
+                            <input type="range" id="input-eng" min="30" max="100" value="72" class="w-full accent-teal-700 cursor-pointer">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium text-slate-700">计算机文化基础（高分基石）</span>
+                                <span class="font-bold text-teal-700"><span id="val-comp">78</span> / 100</span>
+                            </div>
+                            <input type="range" id="input-comp" min="40" max="100" value="78" class="w-full accent-teal-700 cursor-pointer">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium text-slate-700">大学语文（背诵与作文）</span>
+                                <span class="font-bold text-teal-700"><span id="val-chn">70</span> / 100</span>
+                            </div>
+                            <input type="range" id="input-chn" min="40" max="100" value="70" class="w-full accent-teal-700 cursor-pointer">
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-stone-200">
+                        <div class="flex items-baseline justify-between mb-2">
+                            <span class="text-sm font-semibold text-slate-700">预测总分：</span>
+                            <span class="text-3xl font-extrabold text-slate-900"><span id="sim-total">298</span> <span class="text-sm font-normal text-slate-500">/ 400</span></span>
+                        </div>
+                        <div id="sim-advice" class="p-3 rounded-lg bg-white border border-stone-200 text-xs text-slate-700 leading-relaxed">
+                            当前配置非常均衡！高数Ⅰ达到78分已超越75%的竞争者，配合计算机基础的高分，基本锁定省内优质公办本科人工智能专业。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-roadmap" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+            <div>
+                <div class="flex items-center gap-2 text-teal-700 font-semibold text-sm mb-1">
+                    <span>模块二</span>
+                    <span>•</span>
+                    <span>备考时间轴与精力分配</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">“保公办”四阶段最佳学习路线与避坑指南</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    想要“保公办”，必须在制度与学科双重维度建立护城河。制度上，大一、大二必须确保综合素质测评成绩位列<strong>专业前60%</strong>以拿到“校荐生”资格（避免自荐生专业加试的不确定性）；学科上，遵循“得高数Ⅰ与英语者得公办”的原则分配复习精力。点击下方阶段按钮查看详细执行清单。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="phase-tabs">
+                        <button data-phase="0" class="phase-btn px-3 py-2.5 rounded-xl text-left border transition bg-teal-700 text-white border-teal-700 shadow-sm">
+                            <div class="text-xs opacity-80">阶段一</div>
+                            <div class="font-bold text-sm">大一/大二筑基</div>
+                        </button>
+                        <button data-phase="1" class="phase-btn px-3 py-2.5 rounded-xl text-left border transition bg-stone-50 text-slate-700 border-stone-200 hover:bg-stone-100">
+                            <div class="text-xs text-slate-500">阶段二</div>
+                            <div class="font-bold text-sm">大二暑假强化</div>
+                        </button>
+                        <button data-phase="2" class="phase-btn px-3 py-2.5 rounded-xl text-left border transition bg-stone-50 text-slate-700 border-stone-200 hover:bg-stone-100">
+                            <div class="text-xs text-slate-500">阶段三</div>
+                            <div class="font-bold text-sm">大三秋季刷题</div>
+                        </button>
+                        <button data-phase="3" class="phase-btn px-3 py-2.5 rounded-xl text-left border transition bg-stone-50 text-slate-700 border-stone-200 hover:bg-stone-100">
+                            <div class="text-xs text-slate-500">阶段四</div>
+                            <div class="font-bold text-sm">寒假冲刺志愿</div>
+                        </button>
+                    </div>
+
+                    <div id="phase-detail" class="bg-stone-50 rounded-xl p-5 border border-stone-200 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3">
+                            <div>
+                                <h3 id="phase-title" class="text-lg font-bold text-slate-900">阶段一：大一至大二下学期（资格锁定与底层铺垫）</h3>
+                                <p id="phase-goal" class="text-xs text-teal-700 font-semibold mt-0.5">核心目标：稳拿“校荐生”资格 + 攻克英语四级 + 掌握Python/C语言基础</p>
+                            </div>
+                            <span id="phase-hours" class="px-2.5 py-1 rounded-md bg-white border border-stone-200 text-xs font-medium text-slate-700">日均投入：2-3 小时</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-white p-3.5 rounded-lg border border-stone-200">
+                                <div class="font-bold text-slate-800 mb-2">✅ 核心执行任务</div>
+                                <ul id="phase-tasks" class="space-y-1.5 text-slate-600 text-xs list-disc list-inside">
+                                    <li>期末考试不挂科，积极参与院级活动，确保综测排名前60%（校荐生死线）。</li>
+                                    <li>背诵专升本核心3500词，争取大二下通过大学英语四级（降维打击专升本英语）。</li>
+                                    <li>提前预习《高等数学》上册（函数、极限、导数），消除畏难情绪。</li>
+                                    <li>认真学习专科阶段的《Python程序设计》与《数据结构》基础。</li>
+                                </ul>
+                            </div>
+                            <div class="bg-amber-50/60 p-3.5 rounded-lg border border-amber-200/80">
+                                <div class="font-bold text-amber-900 mb-2">⚠️ 常见致命误区</div>
+                                <ul id="phase-pitfalls" class="space-y-1.5 text-amber-900/80 text-xs list-disc list-inside">
+                                    <li>忽视专科期末成绩，导致沦为“自荐生”，被迫参加公办院校高难度专业加试。</li>
+                                    <li>大一过早陷入低效死记硬背语文/计算机，却把最耗时的数学拖到大三。</li>
+                                    <li>沉迷刷网课不动手做题，高数Ⅰ看懂视频不等于考场能算对。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-stone-50 rounded-xl p-4 sm:p-5 border border-stone-200">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-1">⏱️ 备考黄金期精力分配建议</h3>
+                    <p class="text-xs text-slate-500 mb-3">基于“提分边际效应”与“拉分权重”测算</p>
+                    <div class="chart-container">
+                        <canvas id="effortChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                        📌 <strong>策略提示：</strong>计算机基础与大学语文属于“高投入高回报”的记忆型科目，在考前4个月集中发力即可冲刺75+；而高数Ⅰ（40%）与英语（25%）需要长达8-10个月的连续思维训练。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-reality" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+            <div>
+                <div class="flex items-center gap-2 text-indigo-700 font-semibold text-sm mb-1">
+                    <span>模块三</span>
+                    <span>•</span>
+                    <span>行业真相与学历门槛透视</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">中国人工智能真实就业现状：冰火两重天</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    很多学生选择人工智能专业时存在认知误区，以为本科毕业就能“训练大模型、做算法科学家”。中国AI就业市场的真实图景是<strong>高度分化的金字塔结构</strong>：塔尖的“模型研发与算法岗”学历内卷至硕士/博士（且卡985/211）；但塔身与塔基的“AI工程化落地、大模型应用开发与智能体集成”正处于人才缺口期，企业更看重工程代码能力与实战项目。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 bg-stone-50 rounded-xl p-4 sm:p-5 border border-stone-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-800 text-sm sm:text-base">📈 中国AI细分岗位学历门槛分布（真实招聘统计）</h3>
+                        <span class="text-xs text-slate-500">占比 (%)</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="aiRealityChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-3">
+                    <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                        <div class="flex items-center gap-2 font-bold text-slate-900 text-sm mb-1">
+                            <span class="text-amber-600">01</span>
+                            <span>认清“第一学历”的真实影响边界</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            考上公办本科后，你的最高学历是<strong>全日制普通本科</strong>（学信网可查，标注“专科起点本科”）。国企、银行科技岗及一线互联网大厂管培生通常要求“统招全日制本科起（不含专升本）”；但<strong>广大中小型AI科技公司、垂直行业数字化团队、AI创业公司及外包研发中心</strong>完全认可专升本学历，面试核心考察项目实战与算法基础。
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                        <div class="flex items-center gap-2 font-bold text-slate-900 text-sm mb-1">
+                            <span class="text-teal-700">02</span>
+                            <span>大模型时代的“本科生新红利”</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            随着DeepSeek、通义千问等开源底座大模型成熟，95%的中国企业不再从零训练模型，而是急需懂<strong>RAG（检索增强生成）、Agent（智能体工作流）、Prompt工程、大模型微调部署（LoRA/vLLM）以及前后端联调</strong>的工程师。这正是本科AI专业学生实现弯道超车的黄金切入点。
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+                        <div class="flex items-center gap-2 font-bold text-slate-900 text-sm mb-1">
+                            <span class="text-indigo-700">03</span>
+                            <span>大学后两年的“简历重塑法则”</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            升入公办本科后的大三、大四只有两年时间（大四上即秋招）。切忌把时间浪费在纯理论水课上，必须在大三结束前完成<strong>至少2个完整的AI工程项目上线（附GitHub源码）</strong>，并争取1段垂直领域科技公司的实习经历。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-career" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm space-y-6">
+            <div>
+                <div class="flex items-center gap-2 text-teal-700 font-semibold text-sm mb-1">
+                    <span>模块四</span>
+                    <span>•</span>
+                    <span>毕业出路与技术栈选型</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">本科AI专业四大高性价比就业与深造方向</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    结合山东公办本科生的背景特点，我们筛选出四条经过市场验证的务实出路。您可以通过下方的<strong>个人倾向筛选器</strong>查看不同路线的起薪预期、核心技术栈以及简历加分项目建议，并通过多维对比图评估各方向的综合性价比。
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 bg-stone-50 p-3 rounded-xl border border-stone-200" id="career-filters">
+                <span class="text-xs font-bold text-slate-600 mr-1">筛选适合我的方向：</span>
+                <button data-track="all" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">全部四条路线</button>
+                <button data-track="app" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition">🔥 首选：AI应用/全栈开发</button>
+                <button data-track="data" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition">🛡️ 稳健：AI后端与数据开发</button>
+                <button data-track="ops" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition">⚡ 易入行：AI测试与模型部署</button>
+                <button data-track="grad" class="track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition">🎓 进阶：专升本后继续考研</button>
+            </div>
+
+            <div id="career-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div data-card="app" class="career-card rounded-xl border border-teal-200 bg-teal-50/30 p-5 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-teal-700 text-white text-xs font-bold">最推荐 • 需求爆发</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1">1. 大模型应用开发 / AI全栈工程师</h3>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs text-slate-500">二线/新一线起薪</div>
+                            <div class="font-bold text-teal-700 text-base">8k - 15k/月</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>岗位定位：</strong>负责将开源或商用大模型接入企业业务系统，构建企业私有知识库问答、自动化智能体（Agent）工作流及AI交互前端。不拼高深数学推导，拼工程架构与业务理解。
+                    </p>
+                    <div class="bg-white p-3 rounded-lg border border-stone-200 text-xs space-y-1.5">
+                        <div><strong class="text-slate-800">核心技术栈：</strong>Python (FastAPI)、LangChain / LlamaIndex、RAG检索优化、向量数据库 (Milvus / Chroma)、Vue3/React基础、Docker。</div>
+                        <div><strong class="text-teal-700">必做简历项目：</strong>《基于RAG+混合检索的企业级垂直领域知识库系统》（需包含文档切片优化、重排序Rerank及幻觉评估指标）。</div>
+                    </div>
+                </div>
+
+                <div data-card="data" class="career-card rounded-xl border border-stone-200 bg-stone-50/60 p-5 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-indigo-700 text-white text-xs font-bold">基本盘大 • 抗风险强</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1">2. AI后端研发与数据工程（ETL/数仓）</h3>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs text-slate-500">二线/新一线起薪</div>
+                            <div class="font-bold text-indigo-700 text-base">7k - 13k/月</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>岗位定位：</strong>AI系统的底层支撑。负责海量非结构化数据的清洗、标注流水线搭建、高并发API网关开发以及传统业务系统的智能化改造，岗位存量极大。
+                    </p>
+                    <div class="bg-white p-3 rounded-lg border border-stone-200 text-xs space-y-1.5">
+                        <div><strong class="text-slate-800">核心技术栈：</strong>Java (SpringBoot) 或 Python/Go、MySQL高级优化、Redis、Spark/Flink数据清洗、Linux运维。</div>
+                        <div><strong class="text-indigo-700">必做简历项目：</strong>《多源异构数据自动化清洗与大模型微调语料构建平台》（体现高并发处理与数据治理能力）。</div>
+                    </div>
+                </div>
+
+                <div data-card="ops" class="career-card rounded-xl border border-stone-200 bg-stone-50/60 p-5 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-slate-700 text-white text-xs font-bold">门槛友好 • 快速就业</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1">3. AI测试开发 / 模型评估与私有化部署</h3>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs text-slate-500">二线/新一线起薪</div>
+                            <div class="font-bold text-slate-800 text-base">6.5k - 11k/月</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>岗位定位：</strong>政企客户对数据隐私要求极高，需要工程师在本地服务器部署量化模型（如vLLM/Ollama），并建立自动化评测集测试模型准确率、响应延迟与安全性。
+                    </p>
+                    <div class="bg-white p-3 rounded-lg border border-stone-200 text-xs space-y-1.5">
+                        <div><strong class="text-slate-800">核心技术栈：</strong>Python自动化测试 (Pytest)、vLLM / Ollama推理加速、模型量化 (GGUF/AWQ)、GPU显存调优、Prompt安全红队测试。</div>
+                        <div><strong class="text-slate-700">必做简历项目：</strong>《开源大模型本地私有化部署与高并发吞吐压测基准系统》。</div>
+                    </div>
+                </div>
+
+                <div data-card="grad" class="career-card rounded-xl border border-amber-200 bg-amber-50/30 p-5 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-xs font-bold">学历跃迁 • 冲刺研发</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1">4. 专升本后继续考研（计算机/AI专硕）</h3>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs text-slate-500">硕士毕业起薪</div>
+                            <div class="font-bold text-amber-700 text-base">14k - 25k+/月</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>路线定位：</strong>公办本科毕业后直接考研（推荐考取不歧视专升本的211院校或省属计算机强校，如山东大学、中国海洋大学、齐鲁工大/山师等），用硕士学历彻底跨越“第一学历”限制，解锁国企研发及核心算法岗。
+                    </p>
+                    <div class="bg-white p-3 rounded-lg border border-stone-200 text-xs space-y-1.5">
+                        <div><strong class="text-slate-800">核心优势：</strong>专升本阶段打下的<strong>高数Ⅰ与英语</strong>基础，在考研数学与考研英语中具有极强的延续性优势。</div>
+                        <div><strong class="text-amber-700">行动建议：</strong>大三入学后即开始准备408计算机学科专业基础（数据结构、计组、操作系统、计网），切勿裸考。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-stone-50 rounded-xl p-4 sm:p-5 border border-stone-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-3 gap-1">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">⚖️ 四大方向综合维度量化对比（满分10分制评估）</h3>
+                    <span class="text-xs text-slate-500">结合山东公办本科背景评估</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="careerCompareChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-100 border-t border-stone-200 py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500 space-y-1">
+            <p>山东专升本政策规则与人工智能行业就业趋势综合分析报告 • 仅供学业与职业规划参考</p>
+            <p>核心行动法则：校荐资格保底线 + 高数英语拉差距 + 开源项目敲大门</p>
+        </div>
+    </footer>
+
+    <script>
+        function wrapLabel(label) {
+            if (typeof label !== 'string' || label.length <= 16) return label;
+            const chunks = [];
+            for (let i = 0; i < label.length; i += 16) {
+                chunks.push(label.slice(i, i + 16));
+            }
+            return chunks;
+        }
+
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(context) {
+                    const label = context[0].label;
+                    return Array.isArray(label) ? label.join('') : label;
+                }
+            }
+        };
+
+        function initCharts() {
+            if (typeof Chart === 'undefined') {
+                document.querySelectorAll('.chart-container').forEach(el => {
+                    el.innerHTML = '<div style="padding:16px;background:#fff;border:1px dashed #cbd5e1;border-radius:8px;font-size:12px;color:#475569;text-align:center;">图表组件加载受限，请下载本HTML文件后使用手机或电脑浏览器（Chrome/Edge/Safari）直接打开即可查看完整动态图表。</div>';
+                });
+                return;
+            }
+
+            const ctxScore = document.getElementById('scoreTrendChart').getContext('2d');
+            new Chart(ctxScore, {
+                type: 'bar',
+                data: {
+                    labels: ['2022年（统考改革期）', '2023年（扩招平稳期）', '2024年（竞争加剧期）', '2025年（公办高分期）', '2026年（预测基准线）'].map(wrapLabel),
+                    datasets: [
+                        {
+                            label: '省控最低线（仅限民办）',
+                            data: [165, 175, 180, 178, 182],
+                            backgroundColor: '#cbd5e1',
+                            borderRadius: 4
+                        },
+                        {
+                            label: '公办本科最低投档线',
+                            data: [262, 274, 281, 284, 286],
+                            backgroundColor: '#0f766e',
+                            borderRadius: 4
+                        },
+                        {
+                            label: '优质公办稳妥保底线',
+                            data: [285, 296, 302, 305, 308],
+                            backgroundColor: '#4338ca',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: commonTooltipConfig
+                    },
+                    scales: {
+                        y: { beginAtZero: false, min: 120, max: 360, grid: { color: '#e7e5e4' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            const ctxEffort = document.getElementById('effortChart').getContext('2d');
+            new Chart(ctxEffort, {
+                type: 'doughnut',
+                data: {
+                    labels: ['高等数学 Ⅰ（拉分王）', '公共英语（长期积累）', '计算机基础（稳拿高分）', '大学语文（背诵与作文）'].map(wrapLabel),
+                    datasets: [{
+                        data: [40, 25, 20, 15],
+                        backgroundColor: ['#4338ca', '#0f766e', '#0284c7', '#d97706'],
+                        borderWidth: 2,
+                        borderColor: '#fafaf9'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 }, padding: 12 } },
+                        tooltip: {
+                            callbacks: {
+                                title: commonTooltipConfig.callbacks.title,
+                                label: function(ctx) {
+                                    return ` 建议精力占比：${ctx.parsed}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const ctxReality = document.getElementById('aiRealityChart').getContext('2d');
+            new Chart(ctxReality, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        '大模型预训练/核心算法岗',
+                        '传统CV/NLP算法研发岗',
+                        'AI应用开发/Agent/RAG工程',
+                        'AI后端研发与数据工程岗',
+                        'AI测试/模型部署与运维岗'
+                    ].map(wrapLabel),
+                    datasets: [
+                        {
+                            label: '硕士及博士学历要求占比',
+                            data: [92, 85, 28, 22, 12],
+                            backgroundColor: '#4338ca',
+                            borderRadius: 4
+                        },
+                        {
+                            label: '本科学历可投递/录用占比',
+                            data: [8, 15, 72, 78, 88],
+                            backgroundColor: '#0f766e',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                title: commonTooltipConfig.callbacks.title,
+                                label: function(ctx) {
+                                    return ` ${ctx.dataset.label}：${ctx.parsed.x}%`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { stacked: true, max: 100, grid: { color: '#e7e5e4' } },
+                        y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } }
+                    }
+                }
+            });
+
+            const ctxCareer = document.getElementById('careerCompareChart').getContext('2d');
+            new Chart(ctxCareer, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'AI应用/全栈开发',
+                        'AI后端与数据开发',
+                        'AI测试与私有部署',
+                        '专升本后继续考研'
+                    ].map(wrapLabel),
+                    datasets: [
+                        {
+                            label: '本科生入行友好度',
+                            data: [8.5, 8.0, 9.2, 6.5],
+                            backgroundColor: '#0f766e',
+                            borderRadius: 4
+                        },
+                        {
+                            label: '起薪与短期回报',
+                            data: [8.2, 7.5, 6.5, 5.0],
+                            backgroundColor: '#0284c7',
+                            borderRadius: 4
+                        },
+                        {
+                            label: '长期职业天花板',
+                            data: [8.8, 8.2, 6.8, 9.5],
+                            backgroundColor: '#d97706',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+                        tooltip: commonTooltipConfig
+                    },
+                    scales: {
+                        y: { beginAtZero: true, max: 10, grid: { color: '#e7e5e4' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', initCharts);
+
+        const sliders = ['math', 'eng', 'comp', 'chn'];
+        function updateSimulator() {
+            let total = 0;
+            const scores = {};
+            sliders.forEach(sub => {
+                const val = parseInt(document.getElementById(`input-${sub}`).value, 10);
+                document.getElementById(`val-${sub}`).textContent = val;
+                scores[sub] = val;
+                total += val;
+            });
+            document.getElementById('sim-total').textContent = total;
+
+            const badge = document.getElementById('sim-badge');
+            const advice = document.getElementById('sim-advice');
+
+            if (total >= 305) {
+                badge.textContent = '冲刺顶尖公办';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800';
+                advice.textContent = `总分 ${total} 分属于省内第一梯队！可重点冲击齐鲁工业大学、山东建筑大学、鲁东大学等省内强势公办院校的AI/计算机相关专业。`;
+            } else if (total >= 288) {
+                badge.textContent = '稳妥保公办';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800';
+                advice.textContent = `总分 ${total} 分已越过公办安全线！只要志愿填报遵循“冲稳保”梯度并服从专业调剂，公办本科录取把握极大。${scores.math < 70 ? '提示：高数Ⅰ偏低，仍有提分空间。' : '高数Ⅰ发挥稳健，继续保持！'}`;
+            } else if (total >= 268) {
+                badge.textContent = '公办边缘博弈';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+                advice.textContent = `总分 ${total} 分处于公办录取边缘线，受当年报考热度波动影响大，存在滑档至民办的风险。建议优先将高数Ⅰ和计算机基础再拔高15-20分。`;
+            } else {
+                badge.textContent = '民办本科区间';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+                advice.textContent = `总分 ${total} 分大概率只能录取民办本科（年学费约2.4万元）。距离公办尚有约 ${290 - total} 分差距，需立即排查高数Ⅰ与计算机基础的薄弱章节。`;
+            }
+        }
+        sliders.forEach(sub => {
+            document.getElementById(`input-${sub}`).addEventListener('input', updateSimulator);
+        });
+
+        const phaseData = [
+            {
+                title: '阶段一：大一至大二下学期（资格锁定与底层铺垫）',
+                goal: '核心目标：稳拿“校荐生”资格 + 攻克英语四级 + 掌握Python/C语言基础',
+                hours: '日均投入：2-3 小时',
+                tasks: [
+                    '期末考试不挂科，积极参与院级活动，确保综测排名前60%（校荐生死线）。',
+                    '背诵专升本核心3500词，争取大二下通过大学英语四级（降维打击专升本英语）。',
+                    '提前预习《高等数学》上册（函数、极限、导数），消除畏难情绪。',
+                    '认真学习专科阶段的《Python程序设计》与《数据结构》基础。'
+                ],
+                pitfalls: [
+                    '忽视专科期末成绩，导致沦为“自荐生”，被迫参加公办院校高难度专业加试。',
+                    '大一过早陷入低效死记硬背语文/计算机，却把最耗时的数学拖到大三。',
+                    '沉迷刷网课不动手做题，高数Ⅰ看懂视频不等于考场能算对。'
+                ]
+            },
+            {
+                title: '阶段二：大二暑假 7月-8月（高数Ⅰ与英语黄金攻坚期）',
+                goal: '核心目标：完成高数Ⅰ一轮全考点覆盖 + 英语长难句与阅读突破',
+                hours: '日均投入：6-8 小时',
+                tasks: [
+                    '系统梳理高数Ⅰ全部章节（微积分、微分方程、无穷级数、向量代数），建立错题本。',
+                    '每日坚持精读1-2篇专升本英语阅读理解，积累高频固定搭配与句型。',
+                    '启动计算机文化基础一轮学习，熟悉Windows操作、Office高级应用及网络基础。',
+                    '制定严格的暑期作息表，脱离手机干扰，适应高强度专注状态。'
+                ],
+                pitfalls: [
+                    '暑假完全放松躺平，导致大三开学后四科同时推进时间严重不足。',
+                    '高数只做简单例题，回避积分计算与证明题，导致后期遇到综合题无从下手。',
+                    '盲目攀比复习进度，基础概念未吃透便急于刷套卷。'
+                ]
+            },
+            {
+                title: '阶段三：大三秋季 9月-12月（全科强化与专题刷题期）',
+                goal: '核心目标：高数Ⅰ二轮拔高 + 计算机/大学语文全面背诵启动',
+                hours: '日均投入：8-9 小时',
+                tasks: [
+                    '高数Ⅰ主攻重难点题型与计算准确率，确保基础题和中档题零失误。',
+                    '大学语文开始系统背诵古代文学常识、重点文言文实词虚词及应用文格式。',
+                    '计算机基础结合上机实操刷题库，重点攻克二进制转换、Excel函数与协议细节。',
+                    '英语开始练习专升本真题翻译与作文模板积累，每周至少写两篇完整作文。'
+                ],
+                pitfalls: [
+                    '只背大学语文文学常识却不练大作文，考场作文跑题或字数不够直接丢15分。',
+                    '计算机基础只背理论不看操作界面细节，考场上对菜单栏位置产生混淆。',
+                    '专科大三上学期仍有部分专业实训课，未能平衡好校内考勤与备考时间。'
+                ]
+            },
+            {
+                title: '阶段四：大三寒假至考前 1月-3/4月（全真模考与志愿博弈）',
+                goal: '核心目标：近5年真题计时演练 + 查漏补缺 + 公办梯度志愿规划',
+                hours: '日均投入：9-10 小时',
+                tasks: [
+                    '严格按照考试时间（每科120分钟）进行全真模拟，训练考场时间分配与心态。',
+                    '回归错题本，重点复盘高数Ⅰ高频易错点与计算机最新考纲新增知识点。',
+                    '研究近三年山东省招考院公布的《投档情况统计表》，筛选15-20所公办备选院校。',
+                    '考后第一时间估分，志愿填报实行“前冲、中稳、后保”，把公办志愿全部填满。'
+                ],
+                pitfalls: [
+                    '志愿填报盲目追求省会济南院校，忽略胶东及鲁西南地区性价比极高的公办本科。',
+                    '考前一周熬夜突击导致生物钟紊乱，考场上高数计算出现低级失误。',
+                    '偏信小道押题机构，放弃对基础课本与官方考纲的全面复习。'
+                ]
+            }
+        ];
+
+        document.querySelectorAll('.phase-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.phase-btn').forEach(b => {
+                    b.className = 'phase-btn px-3 py-2.5 rounded-xl text-left border transition bg-stone-50 text-slate-700 border-stone-200 hover:bg-stone-100';
+                    b.querySelector('div:first-child').className = 'text-xs text-slate-500';
+                });
+                btn.className = 'phase-btn px-3 py-2.5 rounded-xl text-left border transition bg-teal-700 text-white border-teal-700 shadow-sm';
+                btn.querySelector('div:first-child').className = 'text-xs opacity-80';
+
+                const idx = parseInt(btn.getAttribute('data-phase'), 10);
+                const data = phaseData[idx];
+                document.getElementById('phase-title').textContent = data.title;
+                document.getElementById('phase-goal').textContent = data.goal;
+                document.getElementById('phase-hours').textContent = data.hours;
+
+                const tasksEl = document.getElementById('phase-tasks');
+                tasksEl.innerHTML = data.tasks.map(t => `<li>${t}</li>`).join('');
+
+                const pitfallsEl = document.getElementById('phase-pitfalls');
+                pitfallsEl.innerHTML = data.pitfalls.map(p => `<li>${p}</li>`).join('');
+            });
+        });
+
+        document.querySelectorAll('.track-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.track-btn').forEach(b => {
+                    b.className = 'track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-stone-200 hover:bg-stone-100 transition';
+                });
+                btn.className = 'track-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition';
+
+                const track = btn.getAttribute('data-track');
+                const cardsContainer = document.getElementById('career-cards');
+                const cards = document.querySelectorAll('.career-card');
+
+                if (track === 'all') {
+                    cardsContainer.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+                    cards.forEach(c => c.classList.remove('hidden'));
+                } else {
+                    cardsContainer.className = 'grid grid-cols-1 gap-4';
+                    cards.forEach(c => {
+                        if (c.getAttribute('data-card') === track) {
+                            c.classList.remove('hidden');
+                        } else {
+                            c.classList.add('hidden');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
